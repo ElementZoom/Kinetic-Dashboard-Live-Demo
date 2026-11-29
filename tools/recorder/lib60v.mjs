@@ -122,6 +122,7 @@ export async function tap(p, sel, opt = {}) {
   await ripple(p, x, y); await p.waitForTimeout(260 * S);
   await release(p); await p.touchscreen.tap(x, y);
 }
+const SPEED = Number(process.env.SPEED || 1.5);   // playback speed of the finished loop; the capture stays 1/60 s per frame
 export async function finish(h, base) {
   await h.p.waitForTimeout(400); h.rec(false); h.stop(); await h.pump.catch(() => {}); await h.ctx.close().catch(() => {}); await h.b.close().catch(() => {});
   const d = h.dir + '/fr', zd = h.dir + '/zf'; fs.rmSync(zd, { recursive: true, force: true }); fs.mkdirSync(zd, { recursive: true });
@@ -129,7 +130,7 @@ export async function finish(h, base) {
   // the camera: each frame is cropped to its zoom window and scaled to the 720x1558 output (Lanczos)
   fs.writeFileSync(h.dir + '/cam.py', `import json,sys\nfrom PIL import Image\nj=json.load(open('${h.dir}/cam.json'));W,H=j['view']['w'],j['view']['h']\nfor i,c in enumerate(j['path']):\n    im=Image.open('${d}/%05d.jpg'%i);sx=im.width/W;sy=im.height/H;cw,ch=W/c['z'],H/c['z'];x0=c['x']-cw/2;y0=c['y']-ch/2\n    im.resize((720,1558),Image.LANCZOS,box=(x0*sx,y0*sy,(x0+cw)*sx,(y0+ch)*sy)).save('${zd}/%05d.jpg'%i,quality=95)\n`);
   execSync(`python3 ${h.dir}/cam.py`, { stdio: 'inherit' });
-  execSync(`ffmpeg -y -loglevel error -framerate 60 -i ${zd}/%05d.jpg -vf "format=yuv420p" -c:v libx264 -crf 18 -preset slow -r 60 -movflags +faststart -an ${base}.mp4`);
+  execSync(`ffmpeg -y -loglevel error -framerate 60 -i ${zd}/%05d.jpg -vf "setpts=PTS/${SPEED},fps=60,format=yuv420p" -c:v libx264 -crf 18 -preset slow -r 60 -movflags +faststart -an ${base}.mp4`);
   execSync(`ffmpeg -y -loglevel error -ss 0.3 -i ${base}.mp4 -frames:v 1 -vf "scale=360:780:flags=lanczos" -c:v libwebp -quality 85 ${base}.webp`);
   return h.frames.length;
 }

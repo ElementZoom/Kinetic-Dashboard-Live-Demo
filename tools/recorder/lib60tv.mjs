@@ -113,12 +113,13 @@ export async function tap(p, sel, opt = {}) {
   await ripple(p, x, y); await p.waitForTimeout(260 * S);
   await release(p); await p.touchscreen.tap(x, y);
 }
+const SPEED = Number(process.env.SPEED || 1.5);   // playback speed of the finished loop; the capture stays 1/60 s per frame
 export async function finish(h, base) {
   const land = h.w > h.h, tab = Math.max(h.w, h.h) > 1000;
   h.mw = tab ? h.w : 720; h.mh = tab ? h.h : 1558; h.ww = tab ? Math.round(h.w * .75) : 540; h.wh = tab ? Math.round(h.h * .75) : 1168;
   await h.p.waitForTimeout(400); h.rec(false); h.stop(); await h.pump.catch(() => {}); await h.ctx.close().catch(() => {}); await h.b.close().catch(() => {});
   const d = h.dir + '/fr';
-  execSync(`ffmpeg -y -loglevel error -framerate 60 -i ${d}/%05d.jpg -vf "scale=${h.mw}:${h.mh}:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 -preset slow -r 60 -movflags +faststart -an ${base}.mp4`);
+  execSync(`ffmpeg -y -loglevel error -framerate 60 -i ${d}/%05d.jpg -vf "setpts=PTS/${SPEED},fps=60,scale=${h.mw}:${h.mh}:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 -preset slow -r 60 -movflags +faststart -an ${base}.mp4`);
   execSync(`ffmpeg -y -loglevel error -ss 0.3 -i ${base}.mp4 -frames:v 1 -vf "scale=${h.ww}:${h.wh}:flags=lanczos" -c:v libwebp -quality 85 ${base}.webp`);
   return h.frames.length;
 }
