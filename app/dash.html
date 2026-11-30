@@ -2,7 +2,7 @@
 <html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Home</title>
 <script>
 // before the first paint: apply the saved theme colours, so the page never flashes the wrong background while the big script below is still loading
@@ -398,13 +398,11 @@ body.m-tabs .main{padding-bottom:72px}
   body.np-on:not(.np-home):not(.np-media) #eadd{bottom:calc(var(--dock) + 86px)}
   #events .cg.ag{padding-bottom:90px}
 }
-#events .esq{display:none}#events.srch .esq{display:block;flex:1;min-width:0;order:1;height:42px;box-sizing:border-box;padding:0 16px;border-radius:12px;border:1px solid var(--line,rgba(var(--ink-rgb),.14));background:rgba(var(--ink-rgb),.06);color:inherit;font:inherit;font-size:15px}
-#events.srch :is(#ep,#en,#etd,#et,#elg,#eerr){display:none!important}#events.srch #esrch{order:2}#events.srch #eadd{order:3}
 @media(min-width:761px){#eadd{font-size:22px;font-weight:300;line-height:1;min-width:42px}}
 @media(max-width:760px){#events .eh{gap:8px;row-gap:6px}#events .eh h2{font-size:22px;min-width:0;flex:1;text-align:left}#events .eb{padding:9px 14px;font-size:12px}#events .lg{margin-left:0;width:100%;gap:12px;font-size:11px}}
 #events .eh h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #events .esq:focus{outline:none;border-color:var(--mint)}
-@media(max-width:760px){#events .eh h2{font-size:20px}#events .eb{padding:9px 12px}#events #esrch{min-width:40px}}
+@media(max-width:760px){#events .eh h2{font-size:20px}#events .eb{padding:9px 12px}}
 /* phones: the month bar and legend stay put and only the agenda list scrolls (no overlay layer, so nothing bleeds through or flickers) */
 @media(max-width:760px){#events{overflow:hidden}#events .cg.ag{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:90px;-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}}
 /* phones: the add / edit sheet slides up exactly like the Notifications pop-up (transform only, plain dim behind, no fade or scale) */
@@ -648,14 +646,19 @@ nav a.nset{margin-top:auto}
 .rnd svg:only-child,.bi svg:only-child{display:block;margin:0 auto;vertical-align:baseline}   /* an icon alone in a round button sits dead centre (the text baseline used to push it down ~2.5 px) */
 /* Access: who sees what, as two plain choices instead of an unlabeled switch */
 .accsg{display:inline-flex;flex:none;gap:2px;padding:3px;border-radius:99px;background:rgba(var(--w),.1)}
-.accsg button{border:0;background:transparent;color:var(--mut);font:700 12px var(--mono,inherit);letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;min-height:36px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.accsg button{border:0;background:transparent;color:var(--mut);font:600 13px var(--sans,inherit);padding:9px 16px;min-width:64px;min-height:36px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
 .accsg button.on{background:var(--mint);color:var(--onmint,#07241a)}
 .accsg button[disabled]{opacity:.4;cursor:not-allowed}
 /* touch: no blue tap box, no text selection on the UI */
 *{-webkit-tap-highlight-color:transparent}
 a,button,.tl,.rc,.cam,.chip,.eb,.card,.bd,.sc,.pbi,[data-e],[data-k]{-webkit-touch-callout:none;touch-action:manipulation}
 :focus:not(:focus-visible){outline:none}
-body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
+/* text can be held and copied; anything you tap, drag or hold to act on stays unselectable */
+body{-webkit-user-select:text;user-select:text}
+a,button,summary,label,svg,canvas,img,video,.tl,.rc,.cam,.chip,.eb,.bd,.sc,.pbi,.dial,[data-e],[data-k],[role=button],[role=tab],[role=slider],input[type=range]{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* no page pinch-zoom or double-tap zoom; the camera viewer zooms with its own gestures (touch-action:none on its surface) */
+html{touch-action:pan-x pan-y}
 /* page transitions */
 @keyframes pgFade{from{opacity:.25}to{opacity:1}}
 
@@ -897,7 +900,7 @@ html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):
 @media(prefers-reduced-motion:reduce){.zwv svg{animation:none}}
 .cam,.snap{background:transparent;isolation:isolate;transform:translateZ(0);clip-path:inset(0 round 20px)}.snap{clip-path:inset(0 round 16px)}#vw .cam{clip-path:inset(0 round 22px)}.cam img,.cam video,.snap img{border-radius:inherit;background:transparent}.cam.fs,.cam.vf,#vw .cam{background:#000}
 /* soil moisture history card */
-.imw{display:flex;margin-top:14px;position:relative}.imw>.hsw.moreL .hsm.l{left:32px}.imw>.hsw.more .hsm.r,.imw>.hsw.moreL .hsm.l{margin-top:-26px}   /* the .hsw wrapper has no box, so its arrows are placed against this row: level with the plot (the day labels under it do not count) and the left one past the 0-100 axis */.imy{width:30px;flex:none;display:flex;flex-direction:column;justify-content:space-between;height:150px;font:10px var(--mono);color:var(--mut)}
+.imw{display:flex;margin-top:14px;position:relative}.imw>.hsw.moreL .hsm.l{left:32px!important}.imw>.hsw.more .hsm.r,.imw>.hsw.moreL .hsm.l{margin-top:-26px}   /* the .hsw wrapper has no box, so its arrows are placed against this row: level with the plot (the day labels under it do not count) and the left one past the 0-100 axis */.imy{width:30px;flex:none;display:flex;flex-direction:column;justify-content:space-between;height:150px;font:10px var(--mono);color:var(--mut)}
 .imw>.hsw{flex:1;min-width:0}.ims{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--ink);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}.ims::-webkit-scrollbar{display:none}.ims svg{display:block}
 .iml{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:12px;color:var(--mut)}.iml .imh{margin-left:auto}
 .irc{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.irc>.pn{margin-bottom:14px;min-width:0}
@@ -1741,7 +1744,7 @@ body.vwm #vw.two{padding:8px;gap:8px}
 .hsw.more,.hsw.moreL{--fl:0%;--fr:100%}.hsw.more{--fr:76%}.hsw.moreL{--fl:24%}
 .hsw.more>:first-child,.hsw.moreL>:first-child{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 var(--fr),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 var(--fr),transparent 100%)}
 .hsw.more .hsm.r,.hsw.moreL .hsm.l{position:absolute;top:var(--hsy,50%);margin-top:-14px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--ink);pointer-events:auto;cursor:pointer;z-index:2}
-.hsw.more .hsm.r{right:2px;animation:cpnudge 1.4s ease-in-out var(--hsd,0ms) infinite}.hsw.moreL .hsm.l{left:2px;animation:cpnudgel 1.4s ease-in-out var(--hsd,0ms) infinite}   /* --hsd keeps every row's arrow on one shared clock, so a new page's arrow does not restart at 60 % and read as a blink */
+.hsw.more .hsm.r{right:var(--hsr,2px);animation:cpnudge 1.4s ease-in-out var(--hsd,0ms) infinite}.hsw.moreL .hsm.l{left:var(--hsl,2px);animation:cpnudgel 1.4s ease-in-out var(--hsd,0ms) infinite}   /* --hsd keeps every row's arrow on one shared clock, so a new page's arrow does not restart at 60 % and read as a blink */
 .hsm svg{width:26px;height:26px;fill:currentColor}
 @keyframes cpnudge{0%,100%{transform:translateX(-6px);opacity:.6}50%{transform:translateX(0);opacity:1}}
 @keyframes cpnudgel{0%,100%{transform:translateX(6px);opacity:.6}50%{transform:translateX(0);opacity:1}}
@@ -2239,6 +2242,17 @@ body.ly-open::after{animation:fdIn .3s ease both}
 body.ly-open.ly-out::after{animation:fdOut .3s ease both}
 /* the detection viewer: fades in, no blur */
 #dtm{-webkit-backdrop-filter:none;backdrop-filter:none}#dtm.on{animation:fdIn .25s ease both}
+
+/* album colours: the accent, glow and navigation colours glide to the new album's colour (the class is on only while it changes, so a mode or look switch stays instant) */
+@property --bg2{syntax:'<color>';inherits:true;initial-value:#000}
+@property --mint{syntax:'<color>';inherits:true;initial-value:#8ff0c4}
+@property --mint-rgb{syntax:'<number>#';inherits:true;initial-value:143,240,196}
+@property --onmint{syntax:'<color>';inherits:true;initial-value:#fff}
+@property --nav1{syntax:'<color>';inherits:true;initial-value:#000}
+@property --nav2{syntax:'<color>';inherits:true;initial-value:#000}
+@property --navink{syntax:'<color>';inherits:true;initial-value:#fff}
+html.arttr{transition:--bg2 1.6s ease,--mint 1.6s ease,--mint-rgb 1.6s ease,--onmint 1.6s ease,--nav1 1.6s ease,--nav2 1.6s ease,--navink 1.6s ease}
+@media (prefers-reduced-motion:reduce){html.arttr{transition:none}}
 /* Alerts: bins card. Evening before pickup = reminder with steps; pickup day = quick check with the road camera. Config: bins (see config.example.js) */
 .bn{border-radius:18px;border:1px solid var(--line);background:rgba(var(--w),.06);overflow:hidden;margin-bottom:14px}
 .bn-h{display:flex;align-items:center;gap:12px;padding:14px 16px}
@@ -2607,7 +2621,6 @@ html:not(#x):not(#y):not(#z):not(#w) #grid>.card.rm .chips.chips1 .chip:not(.on)
 html:not(#x):not(#y):not(#z):not(#w) #grid>.card.rm .chips.chips1 .chip::before,html:not(#x):not(#y):not(#z):not(#w) #grid>.card.rm .chips.chips1 .chip::after{display:none}
 /* Events: view switch, tablet week + list, phone week + month */
 /* the Month / Week / List switch is a .chips.tabs row: each look's own tab style */
-#events.srch .evvw{display:none}
 @media(max-width:760px){.evvw{order:5;flex:1 1 100%;display:flex}.evvw .chip{flex:1}}
 /* shared */
 .cg.ag .evnone{margin:12px 2px}
@@ -5721,6 +5734,11 @@ html[data-style=material]:not(#x):not(#y):not(#z) #srch .srca{border-radius:16px
 }
 html[data-style=glass]:not(#x):not(#y):not(#z) #spdv .spds{background:rgba(44,40,62,.86)}
 html[data-style=glass][data-mode=light]:not(#x):not(#y):not(#z) #spdv .spds{background:rgba(250,250,253,.9)}
+/* Events-only search: the event's calendar colour on a small calendar icon */
+#srch .sric .sevd{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--c)}
+/* no filter chips (events-only and music search before anything is typed): no empty track either */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #srch #srfs:empty{display:none}
+#srch .srr.past{opacity:.45;filter:grayscale(1)}#srch .srr.past:hover,#srch .srr.past.on{opacity:.75}   /* events before today are greyed out; they wake up when selected */
 /* 2.8.2 Kinetic: a tile's glowing edge bar, glow, glyph and caption take the colour of the thing it is. 79-tile-styles.css colours every tile from --tcx; until now only lights (their own colour), climate (mint), sensors (warm) and the effect tiles (87) had one, so a curtain was amber while its controls were purple. */
 html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y) .tl[data-e^="cover."]{--tcx:190,140,255}
 html[data-mode=light]:not([data-style=glass]):not([data-style=material]):not(#x):not(#y) .tl[data-e^="cover."]{--tcx:142,72,196}
@@ -5906,7 +5924,7 @@ html:not(#x):not(#y):not(#z):not(#w) #npbody.np2:not(:has(.npl2>:nth-child(2))){
 #npbody .nlc>.lbl .rnd.s{width:36px;height:36px;min-width:0;padding:0}
 #npbody .nlc .nlx{max-height:144px;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 #npbody .nlc .nll{font-size:20px;pointer-events:none}
-#npfs{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#8b7ad8) 38%,#14131a),#14131a 62%);color:#f4f4f8;padding:max(18px,env(safe-area-inset-top,0px)) 20px max(18px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#npfs{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,rgb(var(--fsc,139,122,216)) 42%,#0e0d13),color-mix(in srgb,rgb(var(--fsc,139,122,216)) 12%,#0e0d13) 64%);color:#f4f4f8;padding:max(18px,env(safe-area-inset-top,0px)) 20px max(18px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
 #npfs[hidden]{display:none}
 html:not(#x):not(#y) #npsheet #npfs{position:fixed;inset:0;z-index:90}
 #npfs .nlfh{flex:none;display:flex;align-items:center;gap:10px;padding-bottom:12px}
@@ -7035,7 +7053,7 @@ html[data-style=material] .ct-edit{border-radius:20px;background:transparent;bor
 /* Liquid Glass: capsule switch, Apple's grey card, rounder fields */
 html[data-style=glass] .cteh>span{text-transform:none;letter-spacing:0;font:600 13px var(--sans,inherit)}
 html[data-style=glass] .ctg,html[data-style=glass] .ctm{border-radius:18px}
-html[data-style=glass] .ctsw button.on{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+html[data-style=glass] :is(.ctsw,.accsg) button.on{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 html[data-style=glass] .ctf input,html[data-style=glass] .ctf select{border-radius:14px}
 /* Material 3: segmented text switch, outlined fields */
 html[data-style=material] .cteh>span{text-transform:none;letter-spacing:0;font:500 13px var(--sans,inherit)}
@@ -7049,8 +7067,8 @@ html[data-style=material] .ctf input,html[data-style=material] .ctf select{borde
 .chh[hidden]{display:none}
 .chh .cteh>span{font:600 12px var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 /* the period nav is the same row as the Energy page's date row (< date >): the .seg / .eb look of each style */
-.chn.seg{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0 auto}
-.chn .eb{flex:none}.chn b.eb{min-width:min(210px,50vw);text-align:center;cursor:default;font-weight:600}
+.chn.seg{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:520px;box-sizing:border-box;margin:0 auto}
+.chn .eb{flex:none}.chn button.eb{flex:0 0 48px;padding-left:0;padding-right:0}.chn b.eb{flex:1 1 0;min-width:0;box-sizing:border-box;text-align:center;cursor:default;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* a narrow screen shrinks the date, so the right arrow never ends up outside the track and the date stays in the middle */
 .chn button svg{width:20px;height:20px}
 .chn button:disabled{opacity:.3;cursor:default}
 .chn button:focus-visible,.chr button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
@@ -7092,6 +7110,9 @@ html[data-style=material] .ctf input,html[data-style=material] .ctf select{borde
 html .chh .chmt button{flex:1 1 0;min-width:0;padding:6px 10px;white-space:nowrap}
 /* the Control / History tabs are the same flat tab row as Settings' (no tinted box) at every width; the boxed card was only meant to be cleared on phones */
 html:not(#x):not(#y):not(#z):not(#w) #climate > .secw.hsw{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;box-shadow:none!important;isolation:isolate}
+.chh>.hsw{display:block;position:relative}   /* a real box, so the room row's arrows are placed against the row itself */
+html:not(#x):not(#y):not(#z):not(#w):not(#v) .chn.seg>b.eb{display:flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0;line-height:1.25}   /* the date is centred in its pill by layout, not by padding or line height, so it sits the same on a phone and a tablet */
+html:not([data-style=glass]):not(#x):not(#y):not(#z):not(#w):not(#v) .chn.seg>b.eb{min-height:44px}
 /* Vehicle: tabs at every size, the status tiles and the History card */
 .vgrid{align-items:start}
 #vehicle>.secw{display:block}
@@ -7348,6 +7369,8 @@ html[data-style=glass][data-mode=light]:not(#x):not(#y):not(#z):not(#w) .tl inpu
 #ssv[hidden]{display:none}
 /* Always-On look (like a phone's lock screen when it dims): the wallpaper stays, dimmed, in every theme; the clock and chips are always light. --ssl (screensaver.dim / nightDim) still dims the clock and, a little, the wallpaper */
 #ssv{--ssw:calc(.58 + (1 - var(--ssl,1)) * .3)}
+/* Liquid Glass keeps the real wallpaper, so it is dimmed harder to stay easy on the eyes */
+html[data-style=glass] #ssv{--ssw:calc(.78 + (1 - var(--ssl,1)) * .18)}
 /* Kinetic and Material have no wallpaper: one colour (--ssc: screensaver.color, else the colour picked in Settings > Theme) as a wash of its own shades, lighter, deeper and darkest, so a teal gives teal hues; the same dimming then turns it into a deep, soft glow */
 #ssv{--ssc:var(--mint,#1fa58a)}   /* the colour you picked in Settings > Theme (Magenta gives magenta tones); screensaver.color replaces it */
 html:not([data-style=glass]) #ssv{background:radial-gradient(90% 75% at 16% 10%,color-mix(in srgb,var(--ssc) 78%,#fff) 0%,transparent 62%),radial-gradient(85% 75% at 90% 95%,color-mix(in srgb,var(--ssc) 62%,#000) 0%,transparent 60%),radial-gradient(60% 50% at 78% 12%,var(--ssc) 0%,transparent 70%),color-mix(in srgb,var(--ssc) 30%,#000)}
@@ -7791,52 +7814,52 @@ html{--on-acc:#0A0F14}
 html[data-mode=light]{--on-acc:#fff}
 
 /* ---------- Kinetic ---------- */
-html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg){background:transparent;border:1.5px solid rgba(var(--w),.28);border-radius:22px;padding:4px;gap:2px}
-html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button,.ensw button,.chn.seg>.eb,#energy .ehc .seg>.eb,.pn .seg>.eb,.card .seg>.eb){border-radius:18px;border:0;background:transparent;box-shadow:none}
-html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:var(--mint)!important;color:var(--on-acc)!important;font-weight:600;box-shadow:none!important}
-html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on) *{color:inherit!important}
+html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.accsg,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg){background:transparent;border:1.5px solid rgba(var(--w),.28);border-radius:22px;padding:4px;gap:2px}
+html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button,.accsg button,.ensw button,.chn.seg>.eb,#energy .ehc .seg>.eb,.pn .seg>.eb,.card .seg>.eb){border-radius:18px;border:0;background:transparent;box-shadow:none}
+html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:var(--mint)!important;color:var(--on-acc)!important;font-weight:600;box-shadow:none!important}
+html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on) *{color:inherit!important}
 
 /* ---------- Material ---------- */
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg){background:transparent;border:1px solid rgba(var(--w),.4);border-radius:20px;padding:0;gap:0;overflow:hidden}
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button,.ensw button,.chn.seg>.eb,#energy .ehc .seg>.eb,.pn .seg>.eb,.card .seg>.eb){border-radius:0;border:0;background:transparent;box-shadow:none}
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg)>*+*{border-left:1px solid rgba(var(--w),.4)}
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:color-mix(in srgb,var(--mint) 26%,#1d1b20)!important;color:color-mix(in srgb,var(--mint) 20%,#fff)!important;box-shadow:none!important}
-html[data-style=material][data-mode=light]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:color-mix(in srgb,var(--mint) 22%,#fff)!important;color:#1d192b!important}
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on) *{color:inherit!important}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.accsg,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg){background:transparent;border:1px solid rgba(var(--w),.4);border-radius:20px;padding:0;gap:0;overflow:hidden}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button,.accsg button,.ensw button,.chn.seg>.eb,#energy .ehc .seg>.eb,.pn .seg>.eb,.card .seg>.eb){border-radius:0;border:0;background:transparent;box-shadow:none}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw,.accsg,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg)>*+*{border-left:1px solid rgba(var(--w),.4)}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:color-mix(in srgb,var(--mint) 26%,#1d1b20)!important;color:color-mix(in srgb,var(--mint) 20%,#fff)!important;box-shadow:none!important}
+html[data-style=material][data-mode=light]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on){background:color-mix(in srgb,var(--mint) 22%,#fff)!important;color:#1d192b!important}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.chn.seg>b.eb,#energy .ehc .seg>.eb[data-eo="0"],.pn .seg>.eb.on,.card .seg>.eb.on) *{color:inherit!important}
 /* the check mark, on the option controls only (not on the date steppers) */
-html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.ensw button.on,.pn .seg:not(.chn)>.eb.on,.card .seg:not(.chn)>.eb.on)::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-style=material]:not(#x):not(#y):not(#z):not(#w) :is(.ctsw button.on,.accsg button.on,.ensw button.on,.pn .seg:not(.chn)>.eb.on,.card .seg:not(.chn)>.eb.on)::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* ---------- Choose-one rows inside a page: the same control ----------
    Rows that used to be numbered tabs (Kinetic) or underline tabs (Material) and just pick one of a few options (Person / Vehicle, cameras, time ranges, rooms, intervals) now use the same outlined track and selected slab as the segmented controls above. Rows that scroll sideways keep the same look. Page navigation keeps its own style: the header tabs, and the section rows (.secnav, .setchips, .inschips) that switch a page's sections. */
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr){counter-reset:none;margin:0 0 12px;gap:2px;padding:4px;background:transparent;border:1.5px solid rgba(var(--w),.28);border-radius:22px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)::-webkit-scrollbar{display:none}
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip{counter-increment:none;display:block;text-align:center;flex:1 0 auto;white-space:nowrap;position:static;margin:0;padding:8px 14px;min-height:40px;background:transparent;border:0;border-radius:18px;box-shadow:none;color:var(--mut);font:inherit;font-size:14px;letter-spacing:normal;text-transform:lowercase}
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip::before{content:none;display:none}
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on{background:var(--mint)!important;color:var(--on-acc)!important;font-weight:600;margin:0;box-shadow:none!important;border:0}
-html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on *{color:inherit!important}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs){counter-reset:none;margin:0 0 12px;gap:2px;padding:4px;background:transparent;border:1.5px solid rgba(var(--w),.28);border-radius:22px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)::-webkit-scrollbar{display:none}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip{counter-increment:none;display:block;text-align:center;flex:1 0 auto;white-space:nowrap;position:static;margin:0;padding:8px 14px;min-height:40px;background:transparent;border:0;border-radius:18px;box-shadow:none;color:var(--mut);font:inherit;font-size:14px;letter-spacing:normal;text-transform:lowercase}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip::before{content:none;display:none}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on{background:var(--mint)!important;color:var(--on-acc)!important;font-weight:600;margin:0;box-shadow:none!important;border:0}
+html:not([data-style=glass]):not([data-style=material]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on *{color:inherit!important}
 
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr){gap:0;margin:0 0 12px;padding:0;background:transparent;border:1px solid rgba(var(--w),.4);border-radius:20px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)::-webkit-scrollbar{display:none}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip{flex:1 0 auto;height:auto;min-height:40px;line-height:normal!important;font-size:14px;text-transform:lowercase;padding:8px 16px;border-radius:0;background:transparent;box-shadow:none;margin:0;color:var(--mut)}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip+.chip{border-left:1px solid rgba(var(--w),.4)}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip::after{content:none!important}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on{background:color-mix(in srgb,var(--mint) 26%,#1d1b20)!important;color:color-mix(in srgb,var(--mint) 20%,#fff)!important;box-shadow:none!important}
-html[data-style=material][data-mode=light]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on{background:color-mix(in srgb,var(--mint) 22%,#fff)!important;color:#1d192b!important}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs){gap:0;margin:0 0 12px;padding:0;background:transparent;border:1px solid rgba(var(--w),.4);border-radius:20px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)::-webkit-scrollbar{display:none}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip{flex:1 0 auto;height:auto;min-height:40px;line-height:normal!important;font-size:14px;text-transform:lowercase;padding:8px 16px;border-radius:0;background:transparent;box-shadow:none;margin:0;color:var(--mut)}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip+.chip{border-left:1px solid rgba(var(--w),.4)}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip::after{content:none!important}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on{background:color-mix(in srgb,var(--mint) 26%,#1d1b20)!important;color:color-mix(in srgb,var(--mint) 20%,#fff)!important;box-shadow:none!important}
+html[data-style=material][data-mode=light]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on{background:color-mix(in srgb,var(--mint) 22%,#fff)!important;color:#1d192b!important}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* labels are written in capitals in markup: sentence case, like the other controls */
-html:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip::first-letter{text-transform:uppercase}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip::first-letter{text-transform:uppercase}
 /* the detection filter rows carried a negative margin for the old glow: not needed on a track */
 html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) .pbc.dtf:not(.hthr){margin:0 0 12px;padding:4px}
-html:not([data-style=glass]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr){box-sizing:border-box}
+html:not([data-style=glass]):not(#a):not(#b):not(#c):not(#d):not(#e) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs){box-sizing:border-box}
 /* Material: the check mark sits out of the line so the label keeps its capital letter */
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip{position:relative}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on{padding-left:34px}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>.chip.on::before{position:absolute;left:12px;top:50%;margin:-8px 0 0;vertical-align:baseline}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip{position:relative}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on{padding-left:34px}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) :is(.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>.chip.on::before{position:absolute;left:12px;top:50%;margin:-8px 0 0;vertical-align:baseline}
 
 /* Material: the selected option is a rounded slab inside the track (no hard dividers), the shape language of the look */
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) :is(.ctsw,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg,.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr){padding:4px;gap:2px;border-radius:24px}
-html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) :is(.ctsw,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg,.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr)>*{border-radius:20px;border-left:0}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) :is(.ctsw,.accsg,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg,.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs){padding:4px;gap:2px;border-radius:24px}
+html[data-style=material]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) :is(.ctsw,.accsg,.ensw,.chn.seg,#energy .ehc .seg,.pn .seg,.card .seg,.chips.tabs,#rtabs,#stabs,#srfs,.pbc):not(.secnav,.setchips,.inschips,.hthr,#stabs)>*{border-radius:20px;border-left:0}
 
 /* ---------- Search: the kind filter (All, Pages, Rooms, ...) ----------
    The row is also the scroller, so the track keeps the card's side margins instead of the full-width padding the other rows use. */
@@ -7848,6 +7871,9 @@ html[data-style=glass][data-mode=light]:not(#a):not(#b):not(#c):not(#d):not(#e):
 html[data-style=glass]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #srch #srfs>.srf{flex:1 0 auto;background:transparent;border:0;border-radius:999px;color:var(--ink);box-shadow:none}
 html[data-style=glass]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #srch #srfs>.srf.on{background:#fff!important;color:#1c1c1e!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
 html[data-style=glass]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #srch #srfs>.srf.on *{color:inherit!important}
+
+/* split view: the duplicate garage door tile stays hidden in every look (Glass forces tiles to display:grid with a heavier rule) */
+html:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #vw .cam .cpanel .tg3>.vdup{display:none!important}
 /* Value picker sheet (37-value-picker.js): common values as chips, - and + to fine tune, Done */
 .ctf.sel{cursor:pointer}.ctf.sel select{pointer-events:none}
 #vpk{position:fixed;inset:0;z-index:97;display:flex;align-items:flex-end;justify-content:center}
@@ -7941,7 +7967,7 @@ html[data-style=material] #vpk .vpg button.on{background:var(--mint);border-colo
   <div id="climate" class="page"><div id="gsum" class="pn"></div><div id="grid"></div><div class="dots" id="gdots"></div></div>
 
   <div id="events" class="page">
-    <div class="eh"><button class="eb" id="ep" data-i="chevron-left"></button><h2 id="et"></h2><button class="eb" id="en" data-i="chevron-right"></button><div class="chips tabs evvw" id="evsw" role="tablist" aria-label="Events view"></div><button class="eb" id="etd">TODAY</button><button class="eb" id="esrch" aria-label="Search events" data-i="magnify"></button><input type="search" id="esq" class="esq" placeholder="Search all events" autocomplete="off" aria-label="Search all events"><button class="eb" id="eadd" aria-label="Add event" style="display:none"><svg viewBox="0 0 24 24"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg></button><div class="lg" id="elg"></div></div>
+    <div class="eh"><button class="eb" id="ep" data-i="chevron-left"></button><h2 id="et"></h2><button class="eb" id="en" data-i="chevron-right"></button><div class="chips tabs evvw" id="evsw" role="tablist" aria-label="Events view"></div><button class="eb" id="etd">TODAY</button><button class="eb" id="eadd" aria-label="Add event" style="display:none"><svg viewBox="0 0 24 24"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg></button><div class="lg" id="elg"></div></div>
     <div class="cg" id="cg"></div>
   </div>
 </div>
@@ -7992,7 +8018,7 @@ window.brandLogo = function () { var L = window.DASH_LOGO, B = (window.DASH_CONF
 window.brandMark = function (s) { var g = window.brandLogo(); if (!g) return ""; return g.svg.replace(/\bid="([\w-]+)"/g, 'id="$1' + s + '"').replace(/url\(#([\w-]+)\)/g, 'url(#$1' + s + ')'); };
 window.DASH_VER = "3.0.0";   // the one place to change the version
 window.DASH_NEW = {"3.0.0":{"n":["Each speaker now has a Sound button under its volume: tap it to change Bass and Treble.","**Add songs to your playlists.** Tap the + on any song, or the Add to playlist button on Now Playing, then pick a playlist or start a new one with that song in it.","**Liquid Glass follows Apple's design more closely.** Tabs and option rows are glass capsules with a highlight that slides and stretches to the one you pick, sheets float with rounder corners, and the whole look is lighter and smoother on phones.","**Material follows Google's Material 3.** Sentence-case labels, outlined fields, Material switches and tonal tabs everywhere, including the pop-ups and Settings.","**Each look has its own page motion.** Kinetic rises card by card, Liquid Glass fades the page in softly, Material slides a short way in the direction you moved. Pop-ups that change size now do it smoothly.","**A new time picker and date picker.** Setting a time or a date now opens the dashboard's own picker in whichever look you use, big and easy to tap on a tablet or phone.","**A tidier top bar on tablets.** Everything is the same size with room between, and a small music player sits there on every page except Media.","**Split view no longer repeats the garage door button** on the driveway camera.","**Fixes for the fan, charger and curtain tiles** in Liquid Glass.","**Smoother Liquid Glass on phones.** Pop-ups open and pages scroll more smoothly, and the phone should stay cooler.","**Irrigation has Rain and Soil moisture tabs** at the top, like the Weather page.","**Smoother cameras and Weather.** No black blink when you pick a recording, and the Weather page opens as smoothly the first time as it does after.","**Escape closes more pop-ups** on a computer.","**A Spotify page.** Browse your playlists and albums, pick a song, choose which speakers play it, and control it from a small player that floats at the bottom of the screen.","**136 room scenes with real photos.** Every scene has its own picture and the colours it uses.","**Cameras say \"Connecting to camera\" on the camera page too.** No more guessing while the soft picture turns clear.","**Fixes.** The arrows on the Scenes tabs sit on the tabs, and the Scenes and Irrigation pop-ups look like cards again in Liquid Glass.","**A new Media page.** Each speaker card now looks right in every style, with the time under the progress bar and volume sliders that fill as you drag.","**Now Playing floats.** On a phone it is a card that rises from the bottom of the screen.","**Smoother cameras.** No flash when a camera opens big, a clear \"Connecting to camera\" message, and a RETRY button if it can't connect.","**Raining, Wet or Dry.** The greeting can tell if it is really raining right now.","**Colour-coded weather alerts.** UV is yellow, rain is blue, wind is teal.","**Every style polished.** Kinetic, Liquid Glass and Material each got their own finishing touches across the app."],"f":0},"2.8.1":{"n":["**Smoother pages.** Every page now rises into place card by card, and switching tabs does the same.","**Zigbee alert.** If the Zigbee network goes down you get a chip on Home and an alert.","**Liquid Glass:** a soft frosted header when you scroll, and see-through cards."],"f":0},"2.8.0":{"n":["**One look for \"on\".** Switches, fans, the towel rail and charging tiles now glow like the lights, each in its own colour, with the time left shown as a line along the bottom. Open curtains glow too.","**Garage first.** When the garage door is open its camera moves to the top of the Security page, tapping a camera in the pop-up opens it full screen, and the pop-up links to the Security page.","**Weather cards open full screen.** Tap a weather card in Notifications (look for \"Open full screen\") for the big view.","**Settings feels like the rest.** Moving between Settings tabs now uses the same page transition as every other page.","**Smarter search.** Tap the magnifier to get quick buttons for every page, your rooms and cameras, and anything that needs attention. Start typing and results are grouped, with filters to narrow them. On a phone the box sits at the bottom, easy to reach.","**Bigger siren button.** Hold it for 2 seconds: a large count shows above your thumb, and the stop button is big too.","**Lights that are on** glow warmer the brighter they are, with a thin level line along the bottom of a dimmable light.","**Notification list:** no more jump when you pick a filter."],"f":0},"2.7.1":{"n":["**What's new button.** It now has its own card in Settings, on tablets and computers too."],"f":0},"2.7.0":{"n":["**What's new.** After an update, a sheet like this one shows what changed. You can open it again from Settings."],"f":0},"2.6.1":{"n":["**Garage camera pop-up.** The live picture now shows in the pop-up even when Notifications is open behind it.","**Easier to read in dark mode.** The number on the count badges (such as the one on Settings) is now black.","**Steadier Hazards page.** It no longer slowly uses more memory the longer the dashboard stays open."],"f":0},"2.6.0":{"n":["**Search.** Tap the magnifier at the top (or press Ctrl+K on a computer) to find any page, room, card, device or camera. It takes you there and flashes the card."],"f":0}};   // WHATSNEW.md as { version: { n: [lines], f: 1 if a patch release should show the sheet } }
-window.DASH_BUILD = "97902e";   // filled in by build.mjs: tells two copies of the same version apart
+window.DASH_BUILD = "e6b122";   // filled in by build.mjs: tells two copies of the same version apart
 (function () { try {
   window.__deep = !!location.hash && !/^#(home)?$/.test(location.hash) && !/[?&]code=/.test(location.search);   // opened on a page of its own (a notification tap such as #view/driveway): 05-first-load-gate.js does not hold the logo for a minimum time
   var B = (window.DASH_CONFIG || {}).brand, el = document.getElementById("bootld"), r = document.documentElement, lp = "on";
@@ -8003,7 +8029,7 @@ window.DASH_BUILD = "97902e";   // filled in by build.mjs: tells two copies of t
   var kept = window.__splashKept && el.querySelector(".bl"); try { sessionStorage.removeItem("kinetic-au-splash"); } catch (e) {}
   var d = kept || document.createElement("div"); if (!kept) { d.className = "bl"; d.innerHTML = window.brandMark("s"); }
   if (!kept && !G.lockup) { var n = document.createElement("b"); n.textContent = B.name || ""; var t = document.createElement("small"); t.textContent = B.tag || ""; d.appendChild(n); d.appendChild(t); }
-  var vv = kept && d.querySelector(".bv") || document.createElement("span"); vv.className = "bv"; vv.textContent = "Kinetic " + window.DASH_VER + " · " + window.DASH_BUILD; if (!vv.parentNode) d.appendChild(vv);
+  var vv = kept && d.querySelector(".bv") || document.createElement("span"); vv.className = "bv"; vv.textContent = "Kinetic " + window.DASH_VER; if (!vv.parentNode) d.appendChild(vv);
   // after a restored reload ("Opening Security") the note lives under the version line of the logo, not as a pill over the header
   var ob = d.querySelector(".bo"); if (ob) ob.remove();
   if (window.__restored && window.__last && window.__last.h) { var sg = String(window.__last.h).replace(/^#/, "").split("/")[0], NM = { events: "Notifications", admin: "Settings", view: "Cameras", camera: "Cameras", hazards: "Hazards map" };
@@ -8013,7 +8039,7 @@ window.DASH_BUILD = "97902e";   // filled in by build.mjs: tells two copies of t
   try { seen = +localStorage.getItem("dashSeen") || 0; localStorage.setItem("dashSeen", now); } catch (e) {}
   try { if (window.parent !== window) { var P = window.parent.location, g = new URLSearchParams(P.search).get("go"); h = g ? "#" + g : (P.hash || h); } } catch (e) {}
   var deep = h && !/^#(home)?$/.test(h), back = /[?&]code=/.test(location.search), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!res && B.intro !== false && lp !== "load" && !deep && !back && !still && now - seen > (B.introAfter != null ? B.introAfter : 30) * 60000) { r.classList.add("intro"); window.__introEnd = performance.now() + (B.introMs || 3000); }
+  if (!res && B.intro !== false && lp !== "load" && !deep && !back && !still && now - seen > (B.introAfter != null ? B.introAfter : 30) * 60000) { r.classList.add("intro"); window.__introEnd = performance.now() + (B.introMs || 1800); }
 } catch (e) {} })();
 </script>
 <script>
@@ -8186,8 +8212,9 @@ function palMode() {
   return PAL.mode;
 }
 const rgbOf = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(",");
+var ART = null;   // the temporary palette from the playing album art (34-album-art-colour.js); it wins over the saved palette and a season
 function applyPal() {
-  const m = palMode(), r = document.documentElement, p = (SEASON && SEASON.pal[m]) || PAL[m], v = (k, x) => r.style.setProperty(k, x), c = rgbOf(p.nav1).split(",").map(Number);
+  const m = palMode(), r = document.documentElement, p = (ART && ART.pal[m]) || (SEASON && SEASON.pal[m]) || PAL[m], v = (k, x) => r.style.setProperty(k, x), c = rgbOf(p.nav1).split(",").map(Number);
   r.setAttribute("data-mode", m); r.style.colorScheme = m; v("--w", m === "light" ? "0,0,0" : "255,255,255");
   v("--bg", p.bg); v("--bg2", p.glow); v("--ink", p.ink); v("--ink-rgb", rgbOf(p.ink)); v("--mint", p.accent); { const ac = rgbOf(p.accent).split(",").map(Number); v("--onmint", (0.299 * ac[0] + 0.587 * ac[1] + 0.114 * ac[2]) / 255 > 0.6 ? "#07241a" : "#ffffff"); } v("--mint-rgb", rgbOf(p.accent));
   v("--heat", p.heat); v("--heat-rgb", rgbOf(p.heat)); v("--cool", p.cool); v("--cool-rgb", rgbOf(p.cool)); v("--lit-rgb", rgbOf(p.lit));
@@ -8239,7 +8266,8 @@ const hsw = h => '<div class="hsw">' + h + '<span class="hsm l" aria-hidden="tru
 /* a display:contents wrapper has no box, so the arrow is measured from its nearest positioned ancestor (a fixed sheet is not at the top of the screen). the arrows sit level with the visible row, not the middle of the wrapper (tab rows carry extra padding for their shadow, so those two differ) */
 function hsSet(w, v) { const x = v + "px"; if (w.style.getPropertyValue("--hsy") !== x) w.style.setProperty("--hsy", x); }
 function hsOff(el, anc) { let y = 0; while (el && el !== anc) { y += el.offsetTop; el = el.offsetParent; } return el === anc ? y : null; }   /* layout position: not moved or scaled by a page that is sliding in */
-function hsMid(w, s) { const k = Array.prototype.filter.call(s.children, c => c.offsetHeight); if (!k.length) return; let anc = w; if (getComputedStyle(w).display === "contents") { let p = w.parentElement; while (p && p !== document.body && p !== document.documentElement) { const c = getComputedStyle(p); if (c.position !== "static" || c.transform !== "none") break; p = p.parentElement; } anc = p && p !== document.body && p !== document.documentElement ? p : null; } let a = 1e9, b = -1e9, ok = !!anc; if (ok) k.forEach(c => { const t = hsOff(c, anc); if (t === null) { ok = false; return; } if (t < a) a = t; if (t + c.offsetHeight > b) b = t + c.offsetHeight; }); if (ok) { hsSet(w, Math.round(((a + b) / 2) * 10) / 10); return; }
+function hsX(w, s) { let anc = w; if (getComputedStyle(w).display === "contents") { let p = w.parentElement; while (p && p !== document.body && p !== document.documentElement) { const c = getComputedStyle(p); if (c.position !== "static" || c.transform !== "none") break; p = p.parentElement; } anc = p && p !== document.body && p !== document.documentElement ? p : null; } if (!anc || !s.offsetWidth) return; let x = 0, el = s; while (el && el !== anc) { x += el.offsetLeft; el = el.offsetParent; } if (el !== anc) return; const L = Math.round(x + 6), R = Math.round(anc.clientWidth - x - s.offsetWidth + 6); w.style.setProperty("--hsl", L + "px"); w.style.setProperty("--hsr", R + "px"); }   /* arrows sit just inside the row's own track, whatever box the wrapper (display:contents) resolves to */
+function hsMid(w, s) { hsX(w, s); const k = Array.prototype.filter.call(s.children, c => c.offsetHeight); if (!k.length) return; let anc = w; if (getComputedStyle(w).display === "contents") { let p = w.parentElement; while (p && p !== document.body && p !== document.documentElement) { const c = getComputedStyle(p); if (c.position !== "static" || c.transform !== "none") break; p = p.parentElement; } anc = p && p !== document.body && p !== document.documentElement ? p : null; } let a = 1e9, b = -1e9, ok = !!anc; if (ok) k.forEach(c => { const t = hsOff(c, anc); if (t === null) { ok = false; return; } if (t < a) a = t; if (t + c.offsetHeight > b) b = t + c.offsetHeight; }); if (ok) { hsSet(w, Math.round(((a + b) / 2) * 10) / 10); return; }
   a = 1e9; b = -1e9; k.forEach(c => { const r = c.getBoundingClientRect(); if (r.top < a) a = r.top; if (r.bottom > b) b = r.bottom; }); let t0 = w.getBoundingClientRect().top; if (getComputedStyle(w).display === "contents") { let p = w.parentElement; while (p && p !== document.body && p !== document.documentElement) { const c = getComputedStyle(p); if (c.position !== "static" || c.transform !== "none") break; p = p.parentElement; } if (p && p !== document.body && p !== document.documentElement) t0 = p.getBoundingClientRect().top + p.clientTop - p.scrollTop; } hsSet(w, Math.round(((a + b) / 2 - t0) * 10) / 10); }
 function hsUpd(w) { const s = w.firstElementChild; if (!s) return; hsMid(w, s); const o = s.scrollWidth > s.clientWidth + 4; const m = o && s.scrollLeft + s.clientWidth < s.scrollWidth - 4, l = o && s.scrollLeft > 4; if ((m || l) && !w.style.getPropertyValue("--hsd")) w.style.setProperty("--hsd", "-" + Math.round(document.timeline.currentTime % 1400) + "ms"); w.classList.toggle("more", m); w.classList.toggle("moreL", l); }
 const hsRO = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => { const w = e.target.closest(".hsw"); if (w) hsUpd(w); })) : null, hsSeen = new WeakSet();
@@ -8253,6 +8281,9 @@ function hsSettle() { hsEnd = performance.now() + 1600; if (hsSf) return; const 
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".hsw>.hsm"); if (!a) return; e.preventDefault(); e.stopPropagation(); const s = a.parentNode.firstElementChild; if (s) s.scrollBy({ left: (a.classList.contains("l") ? -1 : 1) * Math.max(120, s.clientWidth * 0.7), behavior: reducedMotion() ? "auto" : "smooth" }); }, true);
   new MutationObserver(q).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", q); }
+
+// iOS Safari ignores user-scalable=no; stop its page pinch-zoom (the camera viewer zooms through its own pointer handling)
+["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 const MDI = {"directions":"M14,14.5V12H10V15H8V11A1,1 0 0,1 9,10H14V7.5L17.5,11M21.71,11.29L12.71,2.29H12.7C12.31,1.9 11.68,1.9 11.29,2.29L2.29,11.29C1.9,11.68 1.9,12.32 2.29,12.71L11.29,21.71C11.68,22.09 12.31,22.1 12.71,21.71L21.71,12.71C22.1,12.32 22.1,11.68 21.71,11.29Z","gesture-tap":"M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z","refresh":"M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z","view-grid":"M3,11H11V3H3M3,21H11V13H3M13,21H21V13H13M13,3V11H21V3","format-list-bulleted":"M7,5H21V7H7V5M7,11H21V13H7V11M7,17H21V19H7V17M4,4.5A1.5,1.5 0 0,1 5.5,6A1.5,1.5 0 0,1 4,7.5A1.5,1.5 0 0,1 2.5,6A1.5,1.5 0 0,1 4,4.5M4,10.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 4,13.5A1.5,1.5 0 0,1 2.5,12A1.5,1.5 0 0,1 4,10.5M4,16.5A1.5,1.5 0 0,1 5.5,18A1.5,1.5 0 0,1 4,19.5A1.5,1.5 0 0,1 2.5,18A1.5,1.5 0 0,1 4,16.5Z","sofa":"M12.5 7C12.5 5.89 13.39 5 14.5 5H18C19.1 5 20 5.9 20 7V9.16C18.84 9.57 18 10.67 18 11.97V14H12.5V7M6 11.96V14H11.5V7C11.5 5.89 10.61 5 9.5 5H6C4.9 5 4 5.9 4 7V9.15C5.16 9.56 6 10.67 6 11.96M20.66 10.03C19.68 10.19 19 11.12 19 12.12V15H5V12C5 10.9 4.11 10 3 10S1 10.9 1 12V17C1 18.1 1.9 19 3 19V21H5V19H19V21H21V19C22.1 19 23 18.1 23 17V12C23 10.79 21.91 9.82 20.66 10.03Z","bed-double":"M18 10V7A2 2 0 0 0 16 5H8A2 2 0 0 0 6 7V10A2 2 0 0 0 4 12V17H5.33L6 19H7L7.67 17H16.33L17 19H18L18.67 17H20V12A2 2 0 0 0 18 10M11 10H8V7H11M16 10H13V7H16Z","baby-carriage":"M13,2V10H21A8,8 0 0,0 13,2M19.32,15.89C20.37,14.54 21,12.84 21,11H6.44L5.5,9H2V11H4.22C4.22,11 6.11,15.07 6.34,15.42C5.24,16 4.5,17.17 4.5,18.5A3.5,3.5 0 0,0 8,22C9.76,22 11.22,20.7 11.46,19H13.54C13.78,20.7 15.24,22 17,22A3.5,3.5 0 0,0 20.5,18.5C20.5,17.46 20.04,16.53 19.32,15.89M8,20A1.5,1.5 0 0,1 6.5,18.5A1.5,1.5 0 0,1 8,17A1.5,1.5 0 0,1 9.5,18.5A1.5,1.5 0 0,1 8,20M17,20A1.5,1.5 0 0,1 15.5,18.5A1.5,1.5 0 0,1 17,17A1.5,1.5 0 0,1 18.5,18.5A1.5,1.5 0 0,1 17,20Z","account":"M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z","account-group":"M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z","desktop-tower-monitor":"M22,18H17A1,1 0 0,1 16,17V7A1,1 0 0,1 17,6H22A1,1 0 0,1 23,7V17A1,1 0 0,1 22,18M22,8H17V9H22V8M22,10H17V11H22V10M9,15V17H10V18H5V17H6V15H2A1,1 0 0,1 1,14V7A1,1 0 0,1 2,6H13A1,1 0 0,1 14,7V14A1,1 0 0,1 13,15H9M12,8H3V13H12V8Z","table-furniture":"M2 7H22V10H20L21 19H18.5L17.94 14H6.06L5.5 19H3L4 10H2V7M17.5 10H6.5L6.29 12H17.71L17.5 10Z","image":"M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z","water":"M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z","washing-machine":"M14.83,11.17C16.39,12.73 16.39,15.27 14.83,16.83C13.27,18.39 10.73,18.39 9.17,16.83L14.83,11.17M6,2H18A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2M7,4A1,1 0 0,0 6,5A1,1 0 0,0 7,6A1,1 0 0,0 8,5A1,1 0 0,0 7,4M10,4A1,1 0 0,0 9,5A1,1 0 0,0 10,6A1,1 0 0,0 11,5A1,1 0 0,0 10,4M12,8A6,6 0 0,0 6,14A6,6 0 0,0 12,20A6,6 0 0,0 18,14A6,6 0 0,0 12,8Z","garage-variant":"M22 9V20H20V11H4V20H2V9L12 5L22 9M19 12H5V14H19V12M19 18H5V20H19V18M19 15H5V17H19V15Z","home-roof":"M19 16H22L12 7L2 16H5L12 9.69L19 16M7 8.81V7H4V11.5L7 8.81Z","car":"M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z","grass":"M12 20H2V18H7.75C7 15.19 4.81 13 2 12.26C2.64 12.1 3.31 12 4 12C8.42 12 12 15.58 12 20M22 12.26C21.36 12.1 20.69 12 20 12C17.07 12 14.5 13.58 13.12 15.93C13.41 16.59 13.65 17.28 13.79 18C13.92 18.65 14 19.32 14 20H22V18H16.24C17 15.19 19.19 13 22 12.26M15.64 11C16.42 8.93 17.87 7.18 19.73 6C15.44 6.16 12 9.67 12 14V14C12.95 12.75 14.2 11.72 15.64 11M11.42 8.85C10.58 6.66 8.88 4.89 6.7 4C8.14 5.86 9 8.18 9 10.71C9 10.92 8.97 11.12 8.96 11.32C9.39 11.56 9.79 11.84 10.18 12.14C10.39 10.96 10.83 9.85 11.42 8.85Z","lightbulb":"M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z","door-open":"M12,3C10.89,3 10,3.89 10,5H3V19H2V21H22V19H21V5C21,3.89 20.11,3 19,3H12M12,5H19V19H12V5M5,11H7V13H5V11Z","window-open-variant":"M21 20V2H3V20H1V23H23V20M19 4V11H17V4M5 4H7V11H5M5 20V13H7V20M9 20V4H15V20M17 20V13H19V20Z","curtains":"M23 3H1V1H23V3M2 22H6C6 19 4 17 4 17C10 13 11 4 11 4H2V22M22 4H13C13 4 14 13 20 17C20 17 18 19 18 22H22V4Z"};   // Material Design Icons (Apache-2.0)
 Object.assign(MDI, {"shuffle-variant":"M17,3L22.25,7.5L17,12L22.25,16.5L17,21V18H14.26L11.44,15.18L13.56,13.06L15.5,15H17V12L17,9H15.5L6.5,18H2V15H5.26L14.26,6H17V3M2,6H6.5L9.32,8.82L7.2,10.94L5.26,9H2V6Z","skip-previous":"M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z","skip-next":"M16,18H18V6H16M6,18L14.5,12L6,6V18Z","play":"M8,5.14V19.14L19,12.14L8,5.14Z","pause":"M14,19H18V5H14M6,19H10V5H6V19Z","repeat":"M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z","repeat-once":"M13,15V9H12L10,10V11H11.5V15M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z","repeat-off":"M2,5.27L3.28,4L20,20.72L18.73,22L15.73,19H7V22L3,18L7,14V17H13.73L7,10.27V11H5V8.27L2,5.27M17,13H19V17.18L17,15.18V13M17,5V2L21,6L17,10V7H8.82L6.82,5H17Z","volume-high":"M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z","volume-off":"M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.46 14,18.7V20.77C15.38,20.45 16.63,19.82 17.68,18.96L19.73,21L21,19.73L12,10.73M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.5,12.43 16.5,12.21 16.5,12Z","spotify":"M17.9,10.9C14.7,9 9.35,8.8 6.3,9.75C5.8,9.9 5.3,9.6 5.15,9.15C5,8.65 5.3,8.15 5.75,8C9.3,6.95 15.15,7.15 18.85,9.35C19.3,9.6 19.45,10.2 19.2,10.65C18.95,11 18.35,11.15 17.9,10.9M17.8,13.7C17.55,14.05 17.1,14.2 16.75,13.95C14.05,12.3 9.95,11.8 6.8,12.8C6.4,12.9 5.95,12.7 5.85,12.3C5.75,11.9 5.95,11.45 6.35,11.35C10,10.25 14.5,10.8 17.6,12.7C17.9,12.85 18.05,13.35 17.8,13.7M16.6,16.45C16.4,16.75 16.05,16.85 15.75,16.65C13.4,15.2 10.45,14.9 6.95,15.7C6.6,15.8 6.3,15.55 6.2,15.25C6.1,14.9 6.35,14.6 6.65,14.5C10.45,13.65 13.75,14 16.35,15.6C16.7,15.75 16.75,16.15 16.6,16.45M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z","speaker":"M12,12A3,3 0 0,0 9,15A3,3 0 0,0 12,18A3,3 0 0,0 15,15A3,3 0 0,0 12,12M12,20A5,5 0 0,1 7,15A5,5 0 0,1 12,10A5,5 0 0,1 17,15A5,5 0 0,1 12,20M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8C10.89,8 10,7.1 10,6C10,4.89 10.89,4 12,4M17,2H7C5.89,2 5,2.89 5,4V20A2,2 0 0,0 7,22H17A2,2 0 0,0 19,20V4C19,2.89 18.1,2 17,2Z","speaker-multiple":"M14,10A3,3 0 0,0 11,13A3,3 0 0,0 14,16A3,3 0 0,0 17,13A3,3 0 0,0 14,10M14,18A5,5 0 0,1 9,13A5,5 0 0,1 14,8A5,5 0 0,1 19,13A5,5 0 0,1 14,18M14,2A2,2 0 0,1 16,4A2,2 0 0,1 14,6A2,2 0 0,1 12,4A2,2 0 0,1 14,2M19,0H9A2,2 0 0,0 7,2V18A2,2 0 0,0 9,20H19A2,2 0 0,0 21,18V2A2,2 0 0,0 19,0M5,22H17V24H5A2,2 0 0,1 3,22V4H5","close":"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z","chevron-left":"M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z","chevron-right":"M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z","magnify":"M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z","folder-music":"M22 8V11H16.5V16.11C14.66 16.53 13.26 18.09 13.04 20H4C2.9 20 2 19.11 2 18V6C2 4.89 2.89 4 4 4H10L12 6H20C21.1 6 22 6.89 22 8M18.5 13V18.21C18.19 18.07 17.86 18 17.5 18C16.12 18 15 19.12 15 20.5S16.12 23 17.5 23 20 21.88 20 20.5V15H22V13H18.5Z","sprinkler":"M11 7H13V9H11V7M5 22H9V10H5V22M14 11H16V9H14V11M17 10H19V8H17V10M17 5V7H19V5H17M14 8H16V6H14V8M17 13H19V11H17V13M5 7H5.33L6 9H8L8.67 7H9V6H5V7Z","sprinkler-variant":"M10 10H14V22H10V10M7 9H9V7H7V9M4 8H6V6H4V8M4 11H6V9H4V11M1 13H3V11H1V13M1 7H3V5H1V7M1 10H3V8H1V10M18 11H20V9H18V11M21 10H23V8H21V10M21 5V7H23V5H21M21 13H23V11H21V13M15 9H17V7H15V9M18 8H20V6H18V8M10 7H10.33L11 9H13L13.67 7H14V6H10V7Z","water":"M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z","water-percent":"M12,3.25C12,3.25 6,10 6,14C6,17.32 8.69,20 12,20A6,6 0 0,0 18,14C18,10 12,3.25 12,3.25M14.47,9.97L15.53,11.03L9.53,17.03L8.47,15.97M9.75,10A1.25,1.25 0 0,1 11,11.25A1.25,1.25 0 0,1 9.75,12.5A1.25,1.25 0 0,1 8.5,11.25A1.25,1.25 0 0,1 9.75,10M14.25,14.5A1.25,1.25 0 0,1 15.5,15.75A1.25,1.25 0 0,1 14.25,17A1.25,1.25 0 0,1 13,15.75A1.25,1.25 0 0,1 14.25,14.5Z","thermometer":"M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 4A1 1 0 0 1 13 5V8H11V5A1 1 0 0 1 12 4Z","timer-outline":"M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20M19.03,7.39L20.45,5.97C20,5.46 19.55,5 19.04,4.56L17.62,6C16.07,4.74 14.12,4 12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22C17,22 21,17.97 21,13C21,10.88 20.26,8.93 19.03,7.39M11,14H13V8H11M15,1H9V3H15V1Z","tune-variant":"M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z","movie-open":"M20.84 2.18L16.91 2.96L19.65 6.5L21.62 6.1L20.84 2.18M13.97 3.54L12 3.93L14.75 7.46L16.71 7.07L13.97 3.54M9.07 4.5L7.1 4.91L9.85 8.44L11.81 8.05L9.07 4.5M4.16 5.5L3.18 5.69A2 2 0 0 0 1.61 8.04L2 10L6.9 9.03L4.16 5.5M2 10V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V10H2Z","fan":"M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z","toggle-switch":"M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M17,15A3,3 0 0,1 14,12A3,3 0 0,1 17,9A3,3 0 0,1 20,12A3,3 0 0,1 17,15Z","power":"M16.56,5.44L15.11,6.89C16.84,7.94 18,9.83 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12C6,9.83 7.16,7.94 8.88,6.88L7.44,5.44C5.36,6.88 4,9.28 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,9.28 18.64,6.88 16.56,5.44M13,3H11V13H13","link-variant":"M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z","link-variant-off":"M2,5.27L3.28,4L20,20.72L18.73,22L13.9,17.17L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L12.5,15.76L10.88,14.15C10.87,14.39 10.77,14.64 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C8.12,13.77 7.63,12.37 7.72,11L2,5.27M12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.79,8.97L9.38,7.55L12.71,4.22M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.2,10.54 16.61,12.5 16.06,14.23L14.28,12.46C14.23,11.78 13.94,11.11 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z","music-note":"M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17S7.79 21 10 21 14 19.21 14 17V7H18V3H12Z","door-open":"M12,3C10.89,3 10,3.89 10,5H3V19H2V21H22V19H21V5C21,3.89 20.11,3 19,3H12M12,5H19V19H12V5M5,11H7V13H5V11Z","window-open-variant":"M21 20V2H3V20H1V23H23V20M19 4V11H17V4M5 4H7V11H5M5 20V13H7V20M9 20V4H15V20M17 20V13H19V20Z","curtains":"M23 3H1V1H23V3M2 22H6C6 19 4 17 4 17C10 13 11 4 11 4H2V22M22 4H13C13 4 14 13 20 17C20 17 18 19 18 22H22V4Z","garage-variant":"M22 9V20H20V11H4V20H2V9L12 5L22 9M19 12H5V14H19V12M19 18H5V20H19V18M19 15H5V17H19V15Z","hue-lightstrip":"M6.33,12.5c0.41-0.09,0.8,0.17,0.89,0.58c0.09,0.4-0.17,0.8-0.57,0.89c-0.41,0.09-0.8-0.17-0.89-0.57 C5.67,12.99,5.93,12.59,6.33,12.5 M10,11.71c0.4-0.09,0.8,0.17,0.89,0.57c0.09,0.41-0.17,0.8-0.57,0.89 C9.91,13.26,9.51,13,9.42,12.6C9.33,12.2,9.59,11.8,10,11.71 M13.66,10.92c0.41-0.09,0.8,0.17,0.89,0.57 c0.09,0.41-0.17,0.8-0.57,0.89c-0.4,0.09-0.8-0.17-0.89-0.57C13,11.4,13.25,11,13.66,10.92 M17.32,10.12 c0.41-0.09,0.8,0.17,0.89,0.57c0.09,0.4-0.17,0.8-0.57,0.89c-0.41,0.09-0.8-0.17-0.89-0.57C16.66,10.61,16.92,10.21,17.32,10.12 M8,15.48l11.1-2.4c0.81-0.17,1.32-0.97,1.15-1.78c-0.42-1.94-2.33-3.17-4.26-2.75L4.89,10.95c-0.81,0.18-1.32,0.97-1.15,1.78 C4.16,14.66,6.07,15.9,8,15.48 M18.75,19.5c-0.41,0-0.75-0.34-0.75-0.75S18.34,18,18.75,18s0.75,0.34,0.75,0.75 S19.16,19.5,18.75,19.5 M15,19.5c-0.41,0-0.75-0.34-0.75-0.75S14.59,18,15,18s0.75,0.34,0.75,0.75S15.41,19.5,15,19.5 M11.25,19.5 c-0.41,0-0.75-0.34-0.75-0.75S10.84,18,11.25,18S12,18.34,12,18.75S11.66,19.5,11.25,19.5 M7.5,19.5c-0.41,0-0.75-0.34-0.75-0.75 S7.09,18,7.5,18s0.75,0.34,0.75,0.75S7.91,19.5,7.5,19.5 M20.25,16.5H6.75c-3,0-3.75-2.25-3.75-3v3.75C3,19.32,4.68,21,6.75,21h13.5 c0.41,0,0.75-0.34,0.75-0.75v-3C21,16.84,20.66,16.5,20.25,16.5 M16.5,6c-0.41,0-0.75-0.34-0.75-0.75S16.09,4.5,16.5,4.5 s0.75,0.34,0.75,0.75S16.91,6,16.5,6 M12.75,6C12.34,6,12,5.66,12,5.25s0.34-0.75,0.75-0.75s0.75,0.34,0.75,0.75S13.16,6,12.75,6 M9,6C8.59,6,8.25,5.66,8.25,5.25S8.59,4.5,9,4.5s0.75,0.34,0.75,0.75S9.41,6,9,6 M5.25,6C4.84,6,4.5,5.66,4.5,5.25 S4.84,4.5,5.25,4.5S6,4.84,6,5.25S5.66,6,5.25,6 M17.25,3H3.75C3.34,3,3,3.34,3,3.75v3C3,7.16,3.34,7.5,3.75,7.5h13.5 c3,0,3.75,2.25,3.75,3V6.75C21,4.68,19.32,3,17.25,3","m3-lightbulb":{"p":"M422.5-103.5Q399-127 399-161h162q0 34-23.5 57.5T480-80q-34 0-57.5-23.5ZM318-223v-60h324v60H318Zm5-121q-66-43-104.5-107.5T180-597q0-122 89-211t211-89q122 0 211 89t89 211q0 81-38 145.5T637-344H323Z","v":"0 -960 960 960"},"m3-switch":{"p":"M220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h520q24 0 42 18t18 42v680q0 24-18 42t-42 18H220Zm105-205h309v-389H325v389Zm60-60v-187h189v187H385Zm95.47-412q8.46 0 14-5.53 5.53-5.54 5.53-14 0-8.47-5.53-14.47-5.54-6-14-6-8.47 0-14.47 6t-6 14.47q0 8.46 6 14 6 5.53 14.47 5.53Zm0 595q8.46 0 14-5.53 5.53-5.54 5.53-14 0-8.47-5.53-14.47-5.54-6-14-6-8.47 0-14.47 6t-6 14.47q0 8.46 6 14 6 5.53 14.47 5.53Z","v":"0 -960 960 960"},"m3-plug-connect":{"p":"M280-160v-41h-48q-46.67 0-79.33-32.5Q120-266 120-314v-136H40v-60h80v-135q0-48 32.67-80.5Q185.33-758 232-758h48v-42h60v640h-60Zm340 0v-165H440v-60h180v-189H440v-60h180v-166h60v42h48q46.67 0 79.33 32.5Q840-693 840-645v135h80v60h-80v136q0 48-32.67 80.5Q774.67-201 728-201h-48v41h-60Z","v":"0 -960 960 960"}});
 const mdi = n => { const x = MDI[n] || "", o = typeof x === "object"; return '<svg viewBox="' + (o ? x.v : "0 0 24 24") + '"><path d="' + (o ? x.p : x) + '"/></svg>'; };
@@ -8296,7 +8327,7 @@ Object.assign(MDI, {"minus":"M19,13H5V11H19V13Z"});
 const chipN = n => ' <small class="cn">' + n + '</small>';
 Object.assign(MDI, {"arrow-left":"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z","microphone":"M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z","microphone-off":"M19,11C19,12.19 18.66,13.3 18.1,14.28L16.87,13.05C17.14,12.43 17.3,11.74 17.3,11H19M15,11.16L9,5.18V5A3,3 0 0,1 12,2A3,3 0 0,1 15,5V11L15,11.16M4.27,3L21,19.73L19.73,21L15.54,16.81C14.77,17.27 13.91,17.58 13,17.72V21H11V17.72C7.72,17.23 5,14.41 5,11H6.7C6.7,14 9.24,16.1 12,16.1C12.81,16.1 13.6,15.91 14.31,15.58L12.65,13.92L12,14A3,3 0 0,1 9,11V9.27L3,3.27L4.27,3Z"});
 const isMobile = () => window.matchMedia("(max-width:760px)").matches;
-const MAIN = CONFIG.rooms.filter(r => r.main)[0].id, W = CONFIG.weather;
+const MAIN = ((CONFIG.rooms || []).filter(r => r.main)[0] || {}).id || "", W = CONFIG.weather;   // no heat pump in the config: MAIN is "" and the Climate parts stay hidden
 const MODE = { heat_cool: "AUTO", fan_only: "FAN", off: "OFF", heat: "HEAT", cool: "COOL", dry: "DRY", auto: "AUTO" };
 const cls = { heat: "heat", cool: "cool", dry: "dry", heat_cool: "auto", auto: "auto", fan_only: "fan" };
 const WI = { sunny: "weather-sunny", "clear-night": "weather-night", cloudy: "weather-cloudy", partlycloudy: "weather-partly-cloudy", rainy: "weather-rainy", pouring: "weather-pouring", lightning: "weather-lightning", "lightning-rainy": "weather-lightning-rainy", snowy: "weather-snowy", "snowy-rainy": "weather-snowy-rainy", fog: "weather-fog", windy: "weather-windy", "windy-variant": "weather-windy", hail: "weather-hail", exceptional: "weather-sunny-alert" };
@@ -8448,25 +8479,31 @@ if (LANG === "zh" && !window.__zhTr) (function () {
 })();
 // ---------- first-load gate ----------
 // Until the first data is in (states, forecast, who is signed in) the page stays hidden (html.boot); then every block fades in, top to bottom.
-// Safety nets: 1.4 s after the states arrive, 4.5 s after load, straight away on the login screen, and on a JS error (window.onerror above).
+// Safety nets: 0.6 s after the states arrive, 4.5 s after load, straight away on the login screen, and on a JS error (window.onerror above).
+// start-up timings (Settings > Setup > Start-up timings): milliseconds since the page started loading, kept for the last 5 starts
+var BT = {};
+function btMark(k) { if (!(k in BT)) BT[k] = Math.round(performance.now()); }
+try { const nv = performance.getEntriesByType("navigation")[0]; if (nv) { BT.html = Math.round(nv.responseEnd); BT.dom = Math.round(nv.domContentLoadedEventEnd || 0) || undefined; } } catch (_) {}
+btMark("script");
 const bootNeed = { s: 1, f: 1 }; if (!userKnown) bootNeed.u = 1; let bootDone = false;
-function bootMark(k) { delete bootNeed[k]; if (!Object.keys(bootNeed).length) bootGo(); }
+function bootMark(k) { btMark(k === "s" ? "states" : k === "f" ? "forecast" : "user"); delete bootNeed[k]; if (!Object.keys(bootNeed).length) bootGo(); }
 function bootGo() {
-  if (bootDone) return; bootDone = true;
+  if (bootDone) return; bootDone = true; btMark("ready");
   const fin = () => requestAnimationFrame(() => requestAnimationFrame(bootShow));   // two frames: the queued home()/render() redraws have run
-  const hold = () => {   // the first look at the server's page (58-auto-update.js) gets up to 1.5 s: a newer build replaces this page while the logo is still up
+  const hold = () => {   // the first look at the server's page (58-auto-update.js) gets up to 0.5 s: a newer build replaces this page while the logo is still up
     const g = window.__auGate; if (!g) return hold2();
-    Promise.race([g, new Promise(r => setTimeout(r, window.__deep ? 250 : 1500))]).then(() => { if (window.__auGoing) setTimeout(hold2, 4000); else hold2(); }, hold2);
+    Promise.race([g, new Promise(r => setTimeout(r, window.__deep ? 250 : 500))]).then(() => { if (window.__auGoing) setTimeout(hold2, 4000); else hold2(); }, hold2);
   };
   const hold2 = () => {   // brand: the intro, or a logo that has already started to show, stays up for a minimum time so it never just blinks
     const t0 = window.__brandT0, now = performance.now(), B = CONFIG.brand || {};
     let end = window.__introEnd || 0;
-    if (!end && t0 && !window.__noHold && !window.__deep && now > t0 + 450) end = t0 + 450 + (B.minShow != null ? B.minShow : 1000);
+    if (!end && t0 && !window.__noHold && !window.__deep && now > t0 + 450) end = t0 + 450 + (B.minShow != null ? B.minShow : 450);
     const w = end - now; if (w > 0) setTimeout(fin, w); else fin();
   };
   try { Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]).then(hold, hold); } catch (_) { hold(); }
 }
 function bootShow() {
+  btMark("shown"); btSave();
   const root = document.documentElement, vh = innerHeight;
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh; };
   const chrome = [".main>header", "nav", "#btab"].map(q => $(q)).filter(e => e && vis(e));
@@ -8493,6 +8530,21 @@ setTimeout(bootGo, 4500);
 const brandOn = () => !!(CONFIG.brand && window.brandLogo());
 const brandBlock = (cls, sfx, extra) => { if (!brandOn()) return ""; const lk = window.brandLogo().lockup; return '<div class="' + cls + '">' + window.brandMark(sfx) + '<div>' + (lk ? "" : '<b>' + esc(CONFIG.brand.name || "") + '</b><small>' + esc(CONFIG.brand.tag || "") + '</small>') + (extra || "") + '</div></div>'; };
 
+
+function btSave() {
+  try {
+    const r = document.documentElement, kind = r.classList.contains("intro") ? "intro" : window.__deep ? "deep link" : window.__noHold ? "after update" : "open", L = JSON.parse(localStorage.getItem("dashBT") || "[]");
+    L.unshift({ t: Date.now(), k: kind, m: Object.assign({}, BT) }); localStorage.setItem("dashBT", JSON.stringify(L.slice(0, 5)));
+  } catch (_) {}
+}
+function btStatus() {
+  let L = []; try { L = JSON.parse(localStorage.getItem("dashBT") || "[]"); } catch (_) {}
+  const N = [["html", "page downloaded"], ["script", "code running"], ["ws", "connected"], ["auth", "signed in"], ["statesAsked", "states asked"], ["statesRx", "states arrived"], ["sSet", "list applied"], ["sPrep", "set-up steps"], ["sRender", "page drawn"], ["states", "ids and tick done"], ["sCams", "cameras started"], ["forecast", "forecast in"], ["user", "user known"], ["ready", "data ready"], ["shown", "dashboard shown"]];
+  const f = v => v == null ? "-" : (v / 1000).toFixed(1);
+  const txt = L.map(x => { const d = new Date(x.t); return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "  " + x.k + "\n  " + N.map(n => n[1] + " " + f(x.m[n[0]])).join(" · "); }).join("\n\n") || "(no start recorded yet)";
+  return '<details class="sck-u" id="bttr"><summary class="lbl">Start-up timings</summary><div class="sck-l"><div class="spcap">Seconds since the page began loading, for the last 5 starts. The gap that is longest is what the logo is waiting for.</div><button class="chip" id="bttrcp">COPY</button><pre style="white-space:pre-wrap;font-size:11px;user-select:text">' + esc(txt) + '</pre></div></details>';
+}
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("#bttrcp"); if (!b) return; try { const p = b.parentNode.querySelector("pre"); navigator.clipboard.writeText(p ? p.textContent : ""); b.textContent = "COPIED"; setTimeout(() => { b.textContent = "COPY"; }, 1500); } catch (_) {} });
 // ---------- sign-in (replaces the long-lived token in config.js) ----------
 // With no token in config.js, a device that opens the page is sent to Home Assistant's own login, comes back with a one-time code and swaps it
 // for a refresh token that stays on THIS device only (localStorage "dashAuth"). Short-lived access tokens are made from it as needed.
@@ -8601,7 +8653,13 @@ function covMove(id) {
   return x.d;
 }
 let covT = 0; function covTick() { clearTimeout(covT); if (Object.keys(COVMV).length) covT = setTimeout(() => { updTiles(); covTick(); }, 1500); }
-function call(domain, service, entity_id, data) { send({ type: "call_service", domain: domain, service: service, service_data: data || {}, target: { entity_id: entity_id } }); }
+// Alarmo names whoever owns the typed code (often a shared "Home User"); remember who acted on this device so the dashboard can show their name instead
+function alarmWho() { try { const r = JSON.parse(localStorage.getItem("dashAlarmBy") || "null"); return r && r.n ? r : null; } catch (_) { return null; } }
+function alarmBy(s) {
+  const by = s && s.attributes && s.attributes.changed_by; if (!s) return by; const r = alarmWho(), t = Date.parse(s.last_changed || "");
+  return r && t && t >= r.t - 8000 && t <= r.t + 120000 ? r.n : by;
+}
+function call(domain, service, entity_id, data) { if (domain === "alarm_control_panel" && userName) { try { localStorage.setItem("dashAlarmBy", JSON.stringify({ n: userName, t: Date.now() })); } catch (_) {} } send({ type: "call_service", domain: domain, service: service, service_data: data || {}, target: { entity_id: entity_id } }); }
 function setStatus(ok, text) { const s = $("#st"); s.textContent = text || (ok ? "LIVE" : "OFFLINE"); s.classList.toggle("bad", !ok); }
 // who is signed in? 1) the Home Assistant page around the iframe  2) the frontend's own login in this browser  3) the token in CONFIG
 let identDone = false;
@@ -8633,15 +8691,15 @@ function connect() {
 // true once Home Assistant has accepted the login on this connection; send() drops anything sent before that
 let wsAuthed = false;
 function openWs(tk) {
-  ws = new WebSocket(CONFIG.url.replace(/^http/, "ws") + "/api/websocket");
+  ws = new WebSocket(CONFIG.url.replace(/^http/, "ws") + "/api/websocket"); ws.addEventListener("open", () => btMark("ws"));
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.type === "auth_required") ws.send(JSON.stringify({ type: "auth", access_token: tk }));
     else if (m.type === "auth_invalid") authBad();
     else if (m.type === "auth_ok") {
-      wsAuthed = true; setStatus(true); hideLogin();
+      wsAuthed = true; setStatus(true); hideLogin(); btMark("auth"); if (typeof fcPre === "function") fcPre();
       if (camPage() && typeof startCams === "function" && !Object.keys(states).length) { try { startCams(); } catch (_) {} }   // the cameras on this page connect now, while the (large) list of states is still coming, not after it
-      send({ type: "get_states" }, list => { list.forEach(setState); if (typeof LV !== "undefined") LV.t = null; loadFc(); loadFcH(); calFix(); palTick(); schLoad(); vGroups(); buildDep(); drawGsum(); if (cards[MAIN]) render(MAIN); if (!identDone) identify(); batTick(); tick(); bootMark("s"); setTimeout(() => { if (typeof lkReady === "function") lkReady(); }, 600); LV.t = null; lvQ(); queueNotif(); setTimeout(bootGo, 1400); if (camPage()) startCams(); if (onRooms) { if (curRoom) drawRoom(curRoom.id); else updRooms(); } });
+      btMark("statesAsked"); send({ type: "get_states" }, list => { btMark("statesRx"); window.__bulk = 1; try { list.forEach(setState); } finally { window.__bulk = 0; } if (window.__ctQ) { window.__ctQ = 0; try { ctDraw(); } catch (_) {} } btMark("sSet"); if (window.__cardQ) { const Q = window.__cardQ; window.__cardQ = null; Q.forEach(i => { try { if (cards[i]) { render(i); if (i === MAIN) CONFIG.rooms.forEach(r => { if (!r.main) render(r.id); }); } } catch (_) {} }); } if (window.__vwQ) { window.__vwQ = 0; try { applyView(); } catch (_) {} } if (typeof LV !== "undefined") LV.t = null; loadFc(); loadFcH(); calFix(); palTick(); schLoad(); vGroups(); buildDep(); drawGsum(); btMark("sPrep"); if (cards[MAIN]) render(MAIN); btMark("sRender"); if (!identDone) identify(); batTick(); tick(); bootMark("s"); setTimeout(() => { if (typeof lkReady === "function") lkReady(); }, 600); LV.t = null; lvQ(); queueNotif(); setTimeout(bootGo, 600); if (camPage()) startCams(); btMark("sCams"); if (onRooms) { if (curRoom) drawRoom(curRoom.id); else updRooms(); } });
       send({ type: "subscribe_events", event_type: "state_changed" }); cfgFetch(); enLoad();
       evBtn(); if (curPg() === "energy") { en.busy = false; loadEnergy(); }
     } else if (m.type === "result" && pending[m.id]) { try { pending[m.id](m.result, m); } catch (x) {} delete pending[m.id]; }
@@ -8684,18 +8742,19 @@ function setState(s) {
   galOnState(id, s); if (typeof cwOnState === "function") cwOnState(id);
   if (id === E("access")) ruRefresh();
   if (CAUTO && CAUTO.ids.indexOf(id) > -1) caDraw();
-  if (CTSET[id]) ctDraw();
+  if (CTSET[id]) { if (window.__bulk) window.__ctQ = 1; else ctDraw(); }   // while the whole list is being applied at start-up, the climate graphs are drawn once afterwards, not once per entity
   if (/_camera_(person|vehicle)$/.test(id)) detAll();
   if (T[id] && T[id].sent) { T[id].v = null; T[id].sent = 0; }
   if (typeof clOpenQ === "function" && /^(binary_sensor|cover)\./.test(id)) clOpenQ();   // a door or window of a room: its climate zone shows it is open
-  if (cards[MAIN] && id !== MAIN && CONFIG.derived.houseTemps.indexOf(id) > -1) render(MAIN);   // heat pump card shows the house average when the unit has no sensor
-  if (cards[MAIN] && id !== MAIN && id.indexOf("climate.") === 0) render(MAIN);
-  if (cards[id]) { render(id); if (id === MAIN) CONFIG.rooms.forEach(r => { if (!r.main) render(r.id); }); }
+  if (cards[MAIN] && id !== MAIN && CONFIG.derived.houseTemps.indexOf(id) > -1 && !window.__bulk) render(MAIN);   // heat pump card shows the house average when the unit has no sensor
+  if (cards[MAIN] && id !== MAIN && id.indexOf("climate.") === 0 && !window.__bulk) render(MAIN);   // (while the whole list is applied at start-up the pages below are drawn once afterwards, see the get_states answer)
+  if (cards[id] && window.__bulk) (window.__cardQ = window.__cardQ || new Set()).add(id);
+  else if (cards[id]) { render(id); if (id === MAIN) CONFIG.rooms.forEach(r => { if (!r.main) render(r.id); }); }
   else if (typeof clSub === "function" && typeof HOUSE === "function") HOUSE().forEach(r => { if (r.hum === id) [].concat(r.climate || []).forEach(z => { if (cards[z]) clSub(z); }); });   // a room's humidity sensor: its climate card's "% RH"
   if (id === W || id === CONFIG.indoor || (/^(sensor\.(current_wind_speed|weather_condition_icon)|sun\.sun)$/.test(id) || id === E("outdoorTemp")) || id.indexOf("climate.") === 0 || sensorIds[id] || DEP[id]) queueHome();
   if (onRooms || onSec() || camOpen()) queueRoom();
   if (id === CONFIG.alarm) drawAlarm();
-  if (onView()) applyView(); else if (CONFIG.view.popup && s.state === "on" && (CONFIG.view.driveway.trig.concat(CONFIG.view.garage.trig)).indexOf(id) > -1 && VW) { VW.back = location.hash || "#home"; location.hash = "#view/auto"; }
+  if (onView()) { if (window.__bulk) window.__vwQ = 1; else applyView(); } else if (CONFIG.view.popup && s.state === "on" && (CONFIG.view.driveway.trig.concat(CONFIG.view.garage.trig)).indexOf(id) > -1 && VW) { VW.back = location.hash || "#home"; location.hash = "#view/auto"; }
   const rx = REL[curPg()]; if (rx && rx.test(id)) queuePg();
   if (CMTS.has(id)) schDraw();
   if (typeof insRel === "function" && insRel(id)) insQueue();
@@ -8850,9 +8909,25 @@ function tempColor(t) {
 }
 function loadFc(n) {
   n = +n || 0; if (!fcReady()) { if (n < 10) setTimeout(() => loadFc(n + 1), 60000); return; }
+  const P = n === 0 && FCP && Date.now() - FCP.t < 30000 ? FCP : null; FCP = null;   // the daily forecast was already asked for at sign-in, in step with the list of states (fcPre)
+  if (P) { const go = () => { if (P.w === undefined || P.m === undefined) { P.cb.push(go); return; }
+      if (!P.w) { loadFc(1); return; }   // no answer: ask the usual way
+      const M = CONFIG.weatherMet, m = M && states[M]; let l = P.w; if (P.m && m && m.state !== "unavailable" && m.state !== "unknown") { try { l = wxMerge("daily", P.w, P.m); } catch (e) { l = P.w; } }
+      try { localStorage.setItem("dashFcOk", "1"); } catch (e) {} bootMark("f"); fc = l; drawFc(); home(); }; go(); return; }
   send({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type: "daily" }, target: { entity_id: W }, return_response: true },
     r => { const x = r && r.response && r.response[W]; if (!x) { if (n < 10) setTimeout(() => loadFc(n + 1), 60000); return; }
+      try { localStorage.setItem("dashFcOk", "1"); } catch (e) {}
       wxMetFc("daily", x.forecast || [], l => { bootMark("f"); fc = l; drawFc(); home(); }); });
+}
+// The daily forecast (and the MetService one) is asked for as soon as the sign-in is accepted, while the big list of states is still on its way, so the logo is not waiting for the two one after the other.
+// Only on a device that has had a forecast before (a weather entity that is not set up yet makes Home Assistant log an error); anything unusual falls back to the usual ask.
+var FCP = null;
+function fcPre() {
+  try { if (!W || !localStorage.getItem("dashFcOk")) return; } catch (e) { return; }
+  const o = FCP = { t: Date.now(), w: undefined, m: undefined, cb: [] }, M = CONFIG.weatherMet;
+  const ask = (ent, k) => send({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type: "daily" }, target: { entity_id: ent }, return_response: true },
+    r => { const x = r && r.response && r.response[ent]; o[k] = x && x.forecast && x.forecast.length ? x.forecast : null; if (!o[k]) { try { localStorage.removeItem(k === "m" ? "dashFcMet" : "dashFcOk"); } catch (e) {} } o.cb.splice(0).forEach(f => f()); });
+  ask(W, "w"); let mo = 0; try { mo = localStorage.getItem("dashFcMet"); } catch (e) {} if (M && mo) ask(M, "m"); else o.m = null;   // sent before the entity list arrives, so only for what answered last time: a request for an entity HA does not have is logged there as an error
 }
 // Today's tile covers what is left of today: its rain chance, rain and sky come from the hourly forecast from this hour to midnight
 // (the daily forecast gives the whole day, so a wet morning kept saying 40% all evening). High / low stay the day's. Other days are unchanged.
@@ -8929,7 +9004,7 @@ let evw = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().g
 const evMonKey = () => evView() === "week" ? "w" + dk(evw) : cy + "-" + cm;   // what evLast.k holds for the month / week on screen
 // opening Events with nothing drawn for this month yet: the page waits (hold) for the calendars, then rises once with its events in it, instead of rising empty and the events popping in afterwards
 function evPgGo() { const pg = $("#events"); if (pg && pg.classList.contains("hold")) pgEnter(pg); }
-let EVS = [], evLast = {}, evSq = { on: false, all: null, busy: false, q: "" };
+let EVS = [], evLast = {}, evSq = { all: null, busy: false };
 function loadEvents() {
   EVS = []; evColSync(); const evErr = [];
   const wk = evView() === "week", gs = wk ? new Date(evw.getFullYear(), evw.getMonth(), evw.getDate()) : new Date(cy, cm, 1 - (new Date(cy, cm, 1).getDay() + 6) % 7), ge = new Date(gs.getFullYear(), gs.getMonth(), gs.getDate() + (wk ? 7 : mrows() * 7)), map = {}, tok = ++evTok;
@@ -8958,7 +9033,6 @@ function evTitle(y, m) {   // the month name, or its short form when the long on
 }
 addEventListener("resize", () => evTitle());
 function drawEvents(gs, map, fin) {
-  if (evSq.on) return;   // while searching, the list shows the matches instead of the month
   evTitle(cy, cm);
   evBtn();
   if (!$("#eerr")) { const e = document.createElement("div"); e.id = "eerr"; e.style.cssText = "color:var(--heat);font-size:12px;margin:6px 2px;empty-cells:hide"; $("#elg").after(e); }
@@ -9127,7 +9201,7 @@ function evFocus(ev, s) {
   cy = +d[0]; cm = +d[1] - 1; evJump = false;
 }
 function evReveal() {   // called after every draw of the month: the highlight survives a redraw until its time is up
-  const n = EVNEW; if (!n || evSq.on) return; if (Date.now() > n.until) { EVNEW = null; return; }
+  const n = EVNEW; if (!n) return; if (Date.now() > n.until) { EVNEW = null; return; }
   const i = EVS.findIndex(x => x.cal === n.cal && (x.v.summary || "").trim().toLowerCase() === n.t && ymd(pd(x.v.start)) === n.day && (!n.tm || hm(pd(x.v.start)) === n.tm)), el = i < 0 ? null : $('#cg [data-ev="' + i + '"]');
   if (!el) return;
   const cd = el.closest(".cd"); el.classList.add("evnew"); if (n.shown) el.classList.add("evkeep"); if (cd) cd.classList.add("evnewd");
@@ -9414,33 +9488,13 @@ function liveCam(c, up, big) {   // HA built-in WebRTC (go2rtc); falls back to s
 }
 
 
-// ----- search every event (a year back, two years ahead), from the magnifier next to Today
+// ----- every event (a year back, two years ahead), for the global search when it is opened on the Events page (59-search.js)
 function evSearchLoad() {
   if (evSq.all || evSq.busy) return Promise.resolve(); evSq.busy = true;
   const a = new Date(), s0 = new Date(a.getFullYear() - 1, a.getMonth(), a.getDate()), e0 = new Date(a.getFullYear() + 2, a.getMonth(), a.getDate()), q = "?start=" + encodeURIComponent(s0.toISOString()) + "&end=" + encodeURIComponent(e0.toISOString()), all = [];
   return Promise.all(CONFIG.calendars.map((c, i) => getToken().then(tk => fetch(CONFIG.url + "/api/calendars/" + c + q, { headers: { Authorization: "Bearer " + tk } })).then(r => r.json()).then(j => { (Array.isArray(j) ? j : []).forEach(v => { if (v && v.start && v.end) all.push({ v: v, cal: c, ci: i }); }); }).catch(() => {})))
     .then(() => { evSq.all = all; evSq.busy = false; });
 }
-function evSearchDraw() {
-  if (!evSq.on) return; const g = $("#cg"), q = evSq.q.trim().toLowerCase(); evCls(g, "cg ag evs"); g.style.removeProperty("--rows");
-  const msg = t => { g.innerHTML = '<div class="lbl" style="margin-top:18px">' + t + '</div>'; };
-  if (q.length < 2) return msg("Search every event, a year back and two years ahead");
-  if (!evSq.all) return msg("Searching…");
-  const hit = evSq.all.filter(x => [x.v.summary, x.v.description, x.v.location].join(" ").toLowerCase().indexOf(q) > -1).sort((a, b) => pd(a.v.start) - pd(b.v.start)).slice(0, 200);
-  EVS = hit; if (!hit.length) return msg("No events match \u201c" + esc(evSq.q.trim()) + "\u201d");
-  let h = '<div class="lbl" style="margin:6px 0 0">' + hit.length + (hit.length === 200 ? "+" : "") + ' match' + (hit.length === 1 ? "" : "es") + '</div>', last = "";
-  const today = dk(new Date());
-  hit.forEach((x, i) => { const st = pd(x.v.start), k = dk(st), ad = !x.v.start.dateTime;
-    if (k !== last) { last = k; h += '<div class="ah' + (k >= today ? " up" : "") + (k === today ? " t" : "") + '">' + st.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short", year: "numeric" }).toUpperCase() + '</div>'; }
-    h += '<div class="ce" data-ev="' + i + '" style="--c:' + (evColOf(x.cal, x.v) || shiftCol(x.cal, x.v) || CALCOL[x.ci % CALCOL.length]) + '"><span class="mo">' + (ad ? "All day" : st.toLocaleTimeString([], tmo({ hour: "numeric", minute: "2-digit" })).replace(" ", "").toLowerCase()) + '</span> ' + esc(x.v.summary || "") + '</div>'; });
-  g.innerHTML = h; const f = g.querySelector(".ah.up"); if (f && !evSq.sc) { evSq.sc = 1; f.scrollIntoView({ block: "start" }); }
-}
-function evSearchToggle(on) {
-  evSq.on = on; evSq.sc = 0; $("#events").classList.toggle("srch", on); $("#esrch").innerHTML = mdi(on ? "close" : "magnify");
-  const q = $("#esq"); if (on) { evSq.all = null; evSearchLoad().then(evSearchDraw); evSearchDraw(); q.focus(); } else { evSq.q = ""; q.value = ""; EVS = []; loadEvents(); }
-}
-$("#esrch").onclick = () => evSearchToggle(!evSq.on);
-{ let t = 0; $("#esq").addEventListener("input", e => { evSq.q = e.target.value; clearTimeout(t); t = setTimeout(() => { evSq.sc = 0; evSearchDraw(); }, 200); }); }
 // ---------- Home: today's schedule ----------
 // Tablet: one thin strip under the cameras (TODAY + the next events as colour-coded chips, "+n" for the rest). Phone: a card under the greeting with the next events as rows.
 // Reads today's events from the same calendars as the Events page (CONFIG.calendars); drawn only while something today is still to come, so a quiet day or an evening with
@@ -10598,7 +10652,7 @@ function alSub(s) {
     if (!dt && !wt) return hd && w ? "Doors and windows shut" : hd ? "All doors shut" : w ? "All windows shut" : "";
     return [dt || (hd ? "All doors shut" : ""), wt || (w ? "All windows shut" : "")].filter(Boolean).join(" · ");
   }
-  if (/^armed/.test(s.state)) { const t = Date.parse(s.last_changed || ""), by = s.attributes.changed_by; return (t ? "Since " + schTm(new Date(t)) : "") + (by && typeof by === "string" ? " by " + by : ""); }
+  if (/^armed/.test(s.state)) { const t = Date.parse(s.last_changed || ""), by = alarmBy(s); return (t ? "Since " + schTm(new Date(t)) : "") + (by && typeof by === "string" ? " by " + by : ""); }
   return "";
 }
 // tap the "… open" line: which doors and windows, and how long they have been open
@@ -10702,7 +10756,7 @@ function lkEvents() {
   const L = [...ids].filter(x => states[x] && !entHidden(x)).map(x => [x, Date.parse(states[x].last_changed || "")]).filter(x => x[1]);
   const a = states[CONFIG.alarm], at = a && Date.parse(a.last_changed || "");
   const rows = L.map(x => ({ t: x[1], ic: isOn(x[0]) ? "door-open" : "lock", tx: fname(x[0]) + (isOn(x[0]) ? " opened" : " closed") }));
-  if (at && /^armed/.test(a.state)) { const by = a.attributes.changed_by; rows.push({ t: at, ic: "shield-lock", tx: "Armed " + a.state.replace("armed_", "") + (by && typeof by === "string" ? " by " + by : "") }); }
+  if (at && /^armed/.test(a.state)) { const by = alarmBy(a); rows.push({ t: at, ic: "shield-lock", tx: "Armed " + a.state.replace("armed_", "") + (by && typeof by === "string" ? " by " + by : "") }); }
   return rows.sort((p, q) => q.t - p.t).slice(0, 5);
 }
 function lkGarage() { const m = galCfg(); return Object.keys(m).filter(k => m[k] && m[k].sensor && m[k].opener && galOpen(m[k])); }
@@ -10852,7 +10906,7 @@ function wxMetFc(type, list, done) {
   const M = CONFIG.weatherMet, m = M && states[M]; if (!m || m.state === "unavailable" || m.state === "unknown") return done(list);
   let fin = 0; const end = l => { if (!fin) { fin = 1; clearTimeout(tm); done(l); } }, tm = setTimeout(() => end(list), 8000);
   send({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type: type }, target: { entity_id: M }, return_response: true },
-    r => { const x = r && r.response && r.response[M], f = x && x.forecast; if (!f || !f.length) return end(list); try { end(wxMerge(type, list, f)); } catch (e) { end(list); } });
+    r => { const x = r && r.response && r.response[M], f = x && x.forecast; if (!f || !f.length) return end(list); try { localStorage.setItem("dashFcMet", "1"); } catch (e) {} try { end(wxMerge(type, list, f)); } catch (e) { end(list); } });
 }
 function wxMerge(type, list, met) {
   const T = wxSame("temperature_unit"), Wd = wxSame("wind_speed_unit"), P = wxSame("precipitation_unit"), key = type === "daily" ? (t => new Date(t).toDateString()) : (t => String(Date.parse(t))), by = {};
@@ -13315,7 +13369,7 @@ const logoPref = () => { try { const v = localStorage.getItem("dashLogo"); retur
 function drawPalette() {
   const m = palMode(), P = PAL[m];
   // phones: one tab per group of cards, so a short card isn't a near-empty page of its own (31-section-pills.js reads data-tab)
-  const TB = { "Mode": "Display", "Clock": "Display", "Page transition": "Animation", "Start-up logo": "Animation", "Always on display": "Animation" }, tb = t => /Language/.test(t) ? "Display" : /^Seasonal/.test(t) ? "Seasons" : TB[t] || "";
+  const TB = { "Mode": "Display", "Clock": "Display", "Page transition": "Animation", "Start-up logo": "Animation", "Always on display": "Animation", "Album colours": "Display" }, tb = t => /Language/.test(t) ? "Display" : /^Seasonal/.test(t) ? "Seasons" : TB[t] || "";
   const sec = (t, inner) => '<div class="pn pg"' + (tb(t) ? ' data-tab="' + tb(t) + '"' : "") + '><div class="lbl">' + t + '</div>' + inner + '</div>';
   const FAM = palFam(), same = (F, n) => PAL.dark.accent === F[n].dark.accent && PAL.light.accent === F[n].light.accent, preOn = Object.keys(FAM).filter(n => same(FAM, n))[0], preAny = preOn || Object.keys(PAL_PRE).filter(n => same(PAL_PRE, n))[0];   // the list shows the current look's colours; the summary still names a colour from another look
   const fnt = (FONTS.filter(x => x[0] === FONT)[0] || FONTS[0])[1].replace(/^Plus /, "").split(/[ (]/)[0] + (/mono/i.test(FONT) ? " mono" : ""), sum = [preAny || "Custom", fnt, { dark: "Dark", light: "Light", auto: "Auto", sun: "Sun", time: "Schedule" }[PAL.mode] || ""].join(" · ");
@@ -13327,6 +13381,7 @@ function drawPalette() {
     sec("Clock", '<div class="seg" style="margin-top:12px">' + [["auto", "DEVICE"], ["12", "12-HOUR"], ["24", "24-HOUR"]].map(x => '<button class="eb' + (CLOCK === x[0] ? " on" : "") + '" data-clock="' + x[0] + '">' + x[1] + '</button>').join("") + '</div><div class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">How times are shown on this dashboard. Device follows the language of this phone or tablet. Saved on this device only.</div>') +
     sec(LANG === "zh" ? "语言 · Language" : "Language", '<div class="seg" style="margin-top:12px" data-notr>' + [["en", "English"], ["zh", "中文（简体）"]].map(x => '<button class="eb' + (LANG === x[0] ? " on" : "") + '" data-lang="' + x[0] + '">' + x[1] + '</button>').join("") + '</div><div class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">' + (LANG === "zh" ? "标签、标题、按钮和日期显示为中文；Home Assistant 中的名称保持不变。切换后页面会重新加载。" : "Labels, headings, buttons and dates. Names from Home Assistant stay as they are. The page reloads to switch.") + '</div>') +
     (brandOn() ? sec("Start-up logo", '<div class="seg" style="margin-top:12px">' + [["on", "LOGO + INTRO"], ["load", "WHILE LOADING ONLY"], ["off", "OFF"]].map(x => '<button class="eb' + (logoPref() === x[0] ? " on" : "") + '" data-logo="' + x[0] + '">' + x[1] + '</button>').join("") + '</div><div class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">Applies the next time the dashboard starts. Saved on this device only.</div>') : "") +
+    sec("Album colours", '<div class="seg" style="margin-top:12px">' + [["on", "FOLLOW THE MUSIC"], ["off", "OFF"]].map(x => '<button class="eb' + (artOn() === (x[0] === "on") ? " on" : "") + '" data-art="' + x[0] + '">' + x[1] + '</button>').join("") + '</div><div class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">While a song plays, the whole dashboard takes its album art\'s main colour, in any look and mode. A minute after the music stops it goes back to your own colours. This device only.</div>') +
     (true ? sec("Always on display", '<div class="seg" style="margin-top:12px">' + [["on", "WALLPAPER DRIFTS"], ["off", "STILL"]].map(x => '<button class="eb' + (ssvDrift() === (x[0] === "on") ? " on" : "") + '" data-ssa="' + x[0] + '">' + x[1] + '</button>').join("") + '</div><div class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:0">The wallpaper behind the clock slowly drifts across the screen (one layer moved by the graphics chip, it travels about 10 to 15 pixels a second; the clock and chips also shift a little every minute). Saved on this device only: set it on the wall tablet, where the Always on display runs.' + (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? ' <b>This device has reduced motion switched on (Android: Remove animations), so the wallpaper stays still here whatever you choose.</b>' : '') + '</div>') : "") +
     ('<div class="pn pg thab" data-tab="Display"><span class="lbl ver">Kinetic ' + esc(ENGINE_VERSION) + ' · build ' + esc(window.DASH_BUILD || "") + ' · screen ' + innerWidth + " x " + innerHeight + " @" + (Math.round(devicePixelRatio * 100) / 100) + 'x</span></div>');   // the size the page really gets: what to test new designs against
   // Settings: DISPLAY (these cards) and ACCOUNT (sign out, change password) share this page; the admin tabs live on #admin (30-settings.js)
@@ -13359,6 +13414,8 @@ $("#theme").onclick = e => {
   const lgb = e.target.closest("button[data-lang]"); if (lgb) { if (lgb.dataset.lang !== LANG) langSet(lgb.dataset.lang); return; }
   const ck = e.target.closest("button[data-clock]");
   if (ck) { CLOCK = ck.dataset.clock; try { localStorage.setItem("dashClock", CLOCK); } catch (_) {} tick(); drawPalette(); queueHome(); return; }
+  const ar = e.target.closest("button[data-art]");
+  if (ar) { try { localStorage.setItem("dashArt", ar.dataset.art); } catch (_) {} artTick(); drawPalette(); return; }
   const sa = e.target.closest("button[data-ssa]");
   if (sa) { try { localStorage.setItem("dashSsAnim", sa.dataset.ssa); } catch (_) {} if (typeof ssvDriftApply === "function") ssvDriftApply(); drawPalette(); return; }
   const lg = e.target.closest("button[data-logo]");
@@ -13506,6 +13563,7 @@ function sckSection(sec) {
   if (u) h += '<details class="sck-u"><summary class="lbl">Unavailable now (' + u + ')</summary><div class="sck-l">' + sckGroup(SCK.unavailable) + '</div></details>';
   if (typeof nzfStatus === "function") h += nzfStatus();
   if (typeof plcStatus === "function" && plcStatus()) h += '<details class="sck-u"><summary class="lbl">Address suggestions</summary><div class="sck-l">' + plcStatus() + '</div></details>';
+  if (typeof btStatus === "function") h += btStatus();
   if (typeof spStatus === "function") h += spStatus();
   return sec("Setup check", h);
 }
@@ -15314,7 +15372,7 @@ function evWeekGrid(g, gs, map, today, tm, srt, fin) {   // tablet week: 7 colum
 document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if (!j || !$("#events").contains(j)) return; const t = $('#cg .ah[data-k="' + j.dataset.jump + '"]') || [].slice.call($$("#cg .ah[data-k]")).filter(x => x.dataset.k >= j.dataset.jump)[0]; if (t) t.scrollIntoView({ block: "start", behavior: "smooth" }); });
 { let x0 = 0, y0 = 0;   // phone: swipe along the week strip / month for the next or previous one
   $("#cg").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  $("#cg").addEventListener("touchend", e => { const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (isMobile() && evView() !== "agenda" && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !evSq.on) shiftMonth(dx < 0 ? 1 : -1); }, { passive: true }); }
+  $("#cg").addEventListener("touchend", e => { const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (isMobile() && evView() !== "agenda" && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) shiftMonth(dx < 0 ? 1 : -1); }, { passive: true }); }
 // ---------- Climate page: the House card's 24-hour graph, and the line under a room's temperature ----------
 // the graph is the average temperature of the rooms over the last 24 hours (the rooms' own climate sensors, from the Home Assistant recorder);
 // config climateGraph: ["climate.a", "climate.b"] picks the rooms, otherwise every room except the heat pump
@@ -15533,7 +15591,7 @@ function chDraw() {
   const s = chSel(H), st = chStats(H, s, CH.room), run = st.c.slice(1).reduce((a, b) => a + b, 0);
   const cs = getComputedStyle(el), W = Math.max(240, Math.floor(el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - 20) || 320); CH.w = el.clientWidth;
   let top = 1; for (let k = 2; k < 6; k++) if (st.c[k] > st.c[top]) top = k;
-  const chips = '<div class="chr chips tabs" role="group" aria-label="Room">' + list.map(r => '<button data-c="' + esc(r.id) + '"' + (CH.room === r.id ? ' class="chip on" aria-pressed="true"' : ' class="chip" aria-pressed="false"') + '>' + esc(chName(r)) + '</button>').join("") + '</div>';
+  const chips = hsw('<div class="chr chips tabs" role="group" aria-label="Room">' + list.map(r => '<button data-c="' + esc(r.id) + '"' + (CH.room === r.id ? ' class="chip on" aria-pressed="true"' : ' class="chip" aria-pressed="false"') + '>' + esc(chName(r)) + '</button>').join("") + '</div>');   // the animated edge chevron shows while more rooms are hidden past the edge
   const nav = '<div class="chn seg"><button class="eb" data-n="-1" aria-label="Earlier"' + (chCan(H, s, -1) ? "" : " disabled") + '>' + mdi("chevron-left") + '</button><b class="eb">' + esc(chLabel(H, s)) + '</b><button class="eb" data-n="1" aria-label="Later"' + (chCan(H, s, 1) ? "" : " disabled") + '>' + mdi("chevron-right") + '</button></div>';
   const used = [1, 2, 3, 4, 5].filter(m => m < 5 || st.c[5]);
   let body;
@@ -16028,6 +16086,38 @@ function tickMedia() {
   });
 }
 
+
+// ---------- album colours: while a song plays, the whole dashboard takes the album art's main colour as a temporary preset (whatever the look or mode); a minute after the music stops it goes back ----------
+// ART = { pal: { dark, light }, key, gone }: the temporary palette (declared in 02-helpers-palette-fonts.js)
+const artOn = () => { try { return localStorage.getItem("dashArt") !== "off"; } catch (_) { return true; } };
+const artMix = (a, b, k) => { const A = rgbOf(a).split(",").map(Number), B = rgbOf(b).split(",").map(Number); return "#" + A.map((v, i) => ("0" + Math.round(v * k + B[i] * (1 - k)).toString(16)).slice(-2)).join(""); };
+function artPal(col, base) {   // the colour in the same recipe as the built-in presets: accent, a deep tint for the glow, and the two navigation shades
+  const hex = c => "#" + c.map(v => ("0" + Math.max(0, Math.min(255, Math.round(v))).toString(16)).slice(-2)).join("");
+  const lum = c => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+  const mk = (b, light) => {
+    let c = col.slice(); if (light) { c = c.map(v => v * 0.82); while (lum(c) > 0.5) c = c.map(v => v * 0.92); }   // light mode needs a deeper accent to read on a pale page
+    const ac = hex(c);
+    return Object.assign({}, b, light ? { accent: ac, glow: artMix(ac, "#ffffff", 0.2), nav1: artMix(ac, "#ffffff", 0.26), nav2: artMix(ac, "#ffffff", 0.52) } : { accent: ac, glow: artMix(ac, b.bg, 0.17), nav1: ac, nav2: artMix(ac, "#000000", 0.76) });
+  };
+  return { dark: mk(base.dark, false), light: mk(base.light, true) };
+}
+function artPlaying() {   // the album art of what is playing: the main speaker first, else any speaker that is playing
+  const ids = CONFIG.media || [], main = typeof spMain === "function" ? spMain() : "", L = (main ? [main] : []).concat(ids);
+  for (let i = 0; i < L.length; i++) { const s = states[L[i]]; if (s && s.state === "playing") return (s.attributes && s.attributes.entity_picture) || ""; }
+  return null;
+}
+function artApply() { const r = document.documentElement; r.classList.add("arttr"); themeFx(applyPal); clearTimeout(artApply.t); artApply.t = setTimeout(() => r.classList.remove("arttr"), 1900); }   // the colours glide over 1.6 s
+function artTick() {
+  if (!artOn() || !(CONFIG.media || []).length) { if (ART) { ART = null; artApply(); } return; }
+  const pic = artPlaying();
+  if (pic === null) { if (ART) { if (!ART.gone) ART.gone = Date.now(); else if (Date.now() - ART.gone >= 60000) { ART = null; artApply(); } } return; }   // paused or stopped: keep the colour for a minute
+  if (ART) ART.gone = 0;
+  const c = pic ? artColor(pic) : null; if (!c) return;   // no picture, or it is still loading: nothing changes yet
+  const col = c.split(",").map(Number), base = { dark: (SEASON && SEASON.pal.dark) || PAL.dark, light: (SEASON && SEASON.pal.light) || PAL.light }, key = c + "|" + JSON.stringify(base);
+  if (ART && ART.key === key) return;
+  ART = { pal: artPal(col, base), key: key, gone: 0 }; artApply();
+}
+setInterval(artTick, 2500);
 // ---------- Now Playing (Home card · mobile mini player · bottom sheet) ----------
 const npPw = s => { const c = s.firstElementChild; return ((c && c.offsetWidth) || s.clientWidth) + (parseFloat(getComputedStyle(s).columnGap) || 0); };   // one step of the sideways pager: a page plus the 20 px gap (the scroller is 20 px wider than a page, to leave room for the chips' shadow, and the gap keeps the next page out of that margin)
 const fmtT = t => { t = Math.round(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); };
@@ -16041,8 +16131,14 @@ function hlIdx(LN, CT) {
   LN = LN || HL.lines; const s = states[CT || HL.ctl]; if (!s || !LN) return -1; let p = mpPos(CT || HL.ctl).pos;
   p += LY.off; let i = -1; for (let k = 0; k < LN.length && LN[k].t <= p + 0.25; k++) i = k; return i;
 }
-function hlState(g) {
-  const t = lyrTracks().filter(x => x.ctl === g.ctl)[0]; if (!t) return null; const key = [t.artist, t.title, t.dur].join("|"), c = LY.cache[key];
+function hlState(g) {   // (a moment with no song keeps the last lyrics for 3 s, see lyrKey)
+  const v = hlState0(g), z = HLG[g.ctl];
+  if (v) { HLG[g.ctl] = { t: Date.now(), v: v }; return v; }
+  if (z && Date.now() - z.t < 3000) { clearTimeout(z.tm); z.tm = setTimeout(() => { try { queueNp(); } catch (_) {} }, 3100 - (Date.now() - z.t)); return z.v; }
+  return null;
+}
+function hlState0(g) {
+  const t = lyrTracks().filter(x => x.ctl === g.ctl)[0]; if (!t) return null; const key = lyrKey(t), c = LY.cache[key];
   if (c && !(c.st === "err" && Date.now() - c.t > 60000)) return { st: c.st, lines: c.lines };
   if (HL.busy !== key) {
     HL.busy = key; const dbg = [];
@@ -16094,6 +16190,7 @@ function npFsDraw(g, sh, ga) {
   el.innerHTML = '<div class="nlfh"><button class="rnd s" data-np="lyfx" aria-label="Close full screen lyrics">' + mdi("chevron-down") + '</button><div class="nlft"><b>' + esc(ga.media_title || "") + '</b><small>' + esc(ga.media_artist || "") + '</small></div><span class="nlfs"></span></div>' +
     '<div class="nlfx"><div class="nlx">' + nlxHtml(SL.lines, hlIdx(SL.lines, SL.ctl)) + '</div></div>' +
     '<div class="nlff"><div class="mpb" ' + mpData(g.ctl) + '><i></i></div><div class="npts"><span></span><span></span></div><div class="nlfc"><button class="rnd big" data-mp="pp" data-e="' + g.ctl + '">' + mdi(play ? "pause" : "play") + '</button></div></div>';
+  { const tc = artColor(ga.entity_picture); if (tc) el.style.setProperty("--fsc", tc); else el.style.removeProperty("--fsc"); }   // the background takes the album art's main colour, kept dark
   const sc = $(".nlfx", el); if (sc) { if (t0) sc.scrollTop = t0; else { const l = $(".nll.on", sc); if (l) sc.scrollTop = Math.max(0, l.offsetTop - sc.clientHeight * 0.3); } }
 }
 // the speakers pop-up lives outside the card, so joining or taking out a speaker only redraws the pop-up
@@ -16361,6 +16458,10 @@ document.addEventListener("click", e => {
 // ---------- Lyrics (Media page) · LRCLIB, fetched by this browser; synced lines follow the song position ----------
 const LY = { off: 0, key: "", ctl: "", sel: "", tabs: [], lines: null, plain: "", st: "", dbg: "", drawn: "", open: true, cache: {}, tries: {} };
 try { LY.open = localStorage.getItem("dashLyr") !== "0"; LY.off = +localStorage.getItem("dashLyOff") || 0; } catch (_) {}
+// The lyrics belong to a song by artist, title and length. A speaker that briefly reports the length as 0 (or one second off), or no song at all, between two updates used to make the lyrics vanish
+// and come back after a look-up: the length is remembered per song, and a moment with no song keeps the lyrics for 3 s.
+var LYD = {}, HLG = {};
+function lyrKey(t) { const b = t.artist + "|" + t.title; let d = t.dur; const p = LYD[b]; if (d > 0) { if (p && Math.abs(p - d) <= 2) d = p; else LYD[b] = d; } else d = p || 0; return b + "|" + d; }
 function lyrTracks() {   // every group that has a song (playing or paused), playing ones first
   const mk = (ctl, name) => { const s = states[ctl], a = s ? s.attributes : {}; return s && /^(playing|paused)$/.test(s.state) && a.media_title ? { ctl: ctl, play: s.state === "playing", name: name, title: a.media_title, artist: a.media_artist || "", album: a.media_album_name || "", dur: Math.round(a.media_duration || 0) } : null; };
   const L = mpGroups().map(g => mk(g.ctl, g.mem.map(fname).join(" + "))).filter(Boolean);
@@ -16398,11 +16499,15 @@ async function lyrFetch(tr, dbg) {
 }
 function lyrUpdate() {
   const L = lyrTracks(), el = $("#lyr"), ml = $(".mlay");
-  if (!L.length) { el.style.display = "none"; ml.classList.remove("hasly"); LY.key = ""; return; }
+  if (!L.length) {
+    if (LY.key && el.style.display !== "none") { LY.gone = LY.gone || Date.now(); const w = Date.now() - LY.gone; if (w < 3000) { clearTimeout(LY.gt); LY.gt = setTimeout(lyrUpdate, 3100 - w); return; } }   // a moment with no song: keep the lyrics up
+    LY.gone = 0; el.style.display = "none"; ml.classList.remove("hasly"); LY.key = ""; return;
+  }
+  LY.gone = 0;
   const tr = L.filter(x => x.ctl === LY.sel)[0] || L[0];   // your pick sticks while that group is still playing/paused
   LY.sel = tr.ctl; LY.tabs = L.length > 1 ? L.map(x => [x.ctl, x.name]) : [];
   el.style.display = ""; ml.classList.add("hasly"); LY.ctl = tr.ctl;
-  const key = [tr.artist, tr.title, tr.dur].join("|");
+  const key = lyrKey(tr);
   if (key !== LY.key) { LY.key = key; LY.lines = null; LY.plain = ""; LY.st = ""; LY.cur = -1; }
   const c = LY.cache[key];
   if (c && !(c.st === "err" && Date.now() - c.t > 60000)) Object.assign(LY, c);
@@ -16506,10 +16611,10 @@ function mpPos(id) {
   return { pos: use, play: play, dur: dur };
 }
 const mpData = id => { const q = mpPos(id); return 'data-ctl="' + String(id).replace(/"/g, "") + '" data-pos="' + q.pos.toFixed(2) + '" data-upd="' + new Date(srvNow()).toISOString() + '" data-dur="' + q.dur + '" data-play="' + (q.play ? 1 : 0) + '"'; };
-// Tap the song's progress bar to jump to that part (the now-playing card, the full-screen player and the mini player; the tap area is taller than the thin bar)
+// Tap the song's progress bar to jump to that part (the now-playing card and the full-screen player; the tap area is taller than the thin bar). The slim bar at the bottom of the page has no seeking: a tap there opens the player
 document.addEventListener("click", e => {
-  const bars = $$(".npp .mpb[data-ctl], #npfs .mpb[data-ctl], #npmini .mpb[data-ctl]"); if (!bars.length) return;
-  const b = bars.find(x => { if (!x.offsetParent) return false; const own = x.closest(".npp, #npfs, #npmini"); if (own && !own.contains(e.target)) return false; const r = x.getBoundingClientRect(), pad = x.closest("#npmini") ? 7 : 16; return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; });
+  const bars = $$(".npp .mpb[data-ctl], #npfs .mpb[data-ctl]"); if (!bars.length) return;
+  const b = bars.find(x => { if (!x.offsetParent) return false; const own = x.closest(".npp, #npfs"); if (own && !own.contains(e.target)) return false; const r = x.getBoundingClientRect(), pad = 16; return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; });
   if (!b) return; const d = +b.dataset.dur, id = b.dataset.ctl; if (!(d > 0) || !id) return;
   const r = b.getBoundingClientRect(), pos = Math.max(0, Math.min(d - 1, (e.clientX - r.left) / r.width * d));
   e.stopPropagation(); e.preventDefault(); mpSeek(id); call("media_player", "media_seek", id, { seek_position: Math.round(pos) });
@@ -17480,7 +17585,7 @@ function route() {
     let dir = 0; if (tabGo) { const o = setTabs().map(x => x[0]); dir = o.indexOf(tk) >= o.indexOf(SETTAB) ? 1 : -1; }
     SETTAB = tk;
     if (el && el !== lastPg) el.scrollTop = stp(el) && stp(lastPg) ? sy0 : 0;   // Settings tabs (Display / Status / Logs ...) keep the scroll position, like on a phone;   // arriving on a page always starts at its top (each page is its own scroller and kept the old position)
-    if (el && bootDone && (el !== lastPg || tabGo)) { if ((pg === "energy" && !enReady()) || (pg === "events" && evLast.k !== evMonKey() && !evSq.on)) pgHold(el, 1500); else { pgEnter(el); if (tabGo) { el.style.setProperty("--pgdx", dir * 36 + "px"); el.style.setProperty("--pgdr", dir * 16 + "deg"); } } } lastPg = el; if (el) lazyIn(el); }
+    if (el && bootDone && (el !== lastPg || tabGo)) { if ((pg === "energy" && !enReady()) || (pg === "events" && evLast.k !== evMonKey())) pgHold(el, 1500); else { pgEnter(el); if (tabGo) { el.style.setProperty("--pgdx", dir * 36 + "px"); el.style.setProperty("--pgdr", dir * 16 + "deg"); } } } lastPg = el; if (el) lazyIn(el); }
   const setP = p === "theme" || p === "admin", onA = a => a.getAttribute("href") === "#" + p || (setP && a.getAttribute("href") === "#settings");
   $$("nav a").forEach(a => a.classList.toggle("on", onA(a)));
   document.body.classList.remove("more-open");
@@ -21157,6 +21262,7 @@ if (auOn()) try {
     setTimeout(tick, wait || 0);
   }
   function pick(e) {
+    if (e.ev) { shut(); setTimeout(() => { try { evOpen({ ev: e.ev }); } catch (x) {} }, 220); return; }   // an event: the same pop-up the Events page opens
     if (e.mus) {   // a song plays, anything else opens, both in Media
       const m = e.mus, tq = inp ? inp.value.trim() : "";
       if (musMode && tq) wr("dashSpRecentQ", [tq].concat((rd("dashSpRecentQ") || []).filter(x => x !== tq)).slice(0, 6));
@@ -21173,15 +21279,15 @@ if (auOn()) try {
   }
 
   // ----- the overlay -----
-  let box, inp, lst, fl, idx = [], res = [], sel = 0, flt = "all", T = [], musMode = false;
+  let box, inp, lst, fl, idx = [], res = [], sel = 0, flt = "all", T = [], musMode = false, evMode = false;
   const TN = t => LANG === "zh" ? { Page: "页面", View: "视图", Room: "房间", Card: "卡片", Device: "设备", Control: "控制", Camera: "摄像头" }[t] || t : t;   // the kind, translated here so plain words like "Room" are not added to the dictionary for the whole dashboard
   const LZ = { "All": "全部", "Pages": "页面", "Rooms": "房间", "Devices": "设备", "Controls": "控制", "Press": "按下", "Cameras": "摄像头", "Cards": "卡片", "Recent": "最近", "Jump to": "前往", "Needs attention": "需要关注", "Search": "搜索",
     "Go to page": "前往页面", "Open": "打开", "Go to room": "前往房间", "Open camera": "打开摄像头", "Notifications": "通知", "on": "已开", "off": "关闭", "No results": "没有结果" };
   const L = s => LANG === "zh" && LZ[s] ? LZ[s] : s;
-  const hintOf = e => e.t === "Music" ? (e.mus.k === "track" ? "Play" : "Open") : e.t === "Page" ? L("Go to page") : e.t === "View" ? L("Open") : e.t === "Room" ? L("Go to room") : e.t === "Camera" ? L("Open camera") : (LANG === "zh" ? "在 " : "Show in ") + (e.t === "Device" ? String(e.s || "").split(" · ")[0] || "" : e.s || "") + (LANG === "zh" ? " 中显示" : "");
+  const hintOf = e => e.t === "Event" ? L("Open event") : e.t === "Music" ? (e.mus.k === "track" ? "Play" : "Open") : e.t === "Page" ? L("Go to page") : e.t === "View" ? L("Open") : e.t === "Room" ? L("Go to room") : e.t === "Camera" ? L("Open camera") : (LANG === "zh" ? "在 " : "Show in ") + (e.t === "Device" ? String(e.s || "").split(" · ")[0] || "" : e.s || "") + (LANG === "zh" ? " 中显示" : "");
   const PGI = { home: "n-home", rooms: "n-rooms", climate: "n-climate", security: "n-cam", energy: "n-energy", scenes: "n-scenes", weather: "n-weather", irrigation: "n-irr", events: "n-events", vehicle: "car", hazards: "alert-octagon", insights: "lightbulb-on", media: "video", theme: "n-set", admin: "n-set" };
   const DI = { light: "lightbulb", switch: "lightning-bolt", climate: "thermometer", fan: "fan", binary_sensor: "door-open", cover: "garage-open-variant" };
-  const iconOf = e => { if (e.t === "Music") return e.mus && e.mus.i ? '<span class="srim' + (e.mus.k === "artist" ? " rd" : "") + '" style="background-image:url(' + esc(e.mus.i) + ')"></span>' : mdi(e.mus && e.mus.k === "artist" ? "account-music" : "music-note"); const n = e.t === "Room" ? "sofa" : e.t === "Camera" ? "video" : (e.t === "Device" || e.t === "Control") ? DI[String(e.e || "").split(".")[0]] || (e.ids || /^automation\./.test(e.e || "") ? "thermometer" : "lightning-bolt") : e.t === "Card" ? "n-rooms" : PGI[e.pg] || "magnify"; return MDI[n] ? mdi(n) : ""; };
+  const iconOf = e => { if (e.t === "Event") return '<span class="sevd" style="--c:' + esc(e.col || "var(--mint)") + '">' + mdi("n-events") + "</span>"; if (e.t === "Music") return e.mus && e.mus.i ? '<span class="srim' + (e.mus.k === "artist" ? " rd" : "") + '" style="background-image:url(' + esc(e.mus.i) + ')"></span>' : mdi(e.mus && e.mus.k === "artist" ? "account-music" : "music-note"); const n = e.t === "Room" ? "sofa" : e.t === "Camera" ? "video" : (e.t === "Device" || e.t === "Control") ? DI[String(e.e || "").split(".")[0]] || (e.ids || /^automation\./.test(e.e || "") ? "thermometer" : "lightning-bolt") : e.t === "Card" ? "n-rooms" : PGI[e.pg] || "magnify"; return MDI[n] ? mdi(n) : ""; };
   if (!MDI["chevron-right"]) MDI["chevron-right"] = "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";
   // the chips: what each one holds
   const GR = [["all", "All", null], ["page", "Pages", { Page: 1, View: 1 }], ["room", "Rooms", { Room: 1 }], ["ctl", "Controls", { Control: 1 }], ["cam", "Cameras", { Camera: 1 }], ["mus", "Music", { Music: 1 }]];
@@ -21199,7 +21305,7 @@ if (auOn()) try {
   const ctVal = e => { const k = key(e), p = pend[k], v = ctOn(e); if (p && (p.v === v || Date.now() - p.t > 3000)) delete pend[k]; return pend[k] ? pend[k].v : v; };
   const ctEnd = (e, i) => PRS[String(e.e).split(".")[0]] ? '<span class="srpb" role="button" data-sw="' + i + '">' + esc(L("Press")) + "</span>" : '<span class="srsw" role="switch" tabindex="-1" data-sw="' + i + '" aria-label="' + esc(e.l) + '" aria-checked="' + ctVal(e) + '"' + (ctAv(e) ? "" : ' aria-disabled="true"') + "><i></i></span>";
   const npOf = e => { try { const m = typeof spMain === "function" ? spMain() : ""; const st = (m && states[m]) || {}; return !!(e.mus && e.mus.k === "track" && st.attributes && st.attributes.media_title === e.l && /^(playing|paused|buffering)$/.test(st.state)); } catch (x) { return false; } };
-  const row = (e, i) => '<button type="button" class="srr' + (i === sel ? " on" : "") + (npOf(e) ? " np" : "") + '" role="option" aria-selected="' + (i === sel) + '" data-n="' + i + '" data-k="' + e.t + '"><span class="sric">' + iconOf(e) + '</span><span class="srm"><b>' + hl(e.l, T) + '</b>' + (e.s ? "<small>" + esc(e.s) + "</small>" : "") + '</span><span class="srg">' + esc(hintOf(e)) + "</span>" + (e.t === "Control" ? ctEnd(e, i) : '<span class="srcv">' + mdi("chevron-right") + "</span>") + "</button>";
+  const row = (e, i) => '<button type="button" class="srr' + (i === sel ? " on" : "") + (npOf(e) ? " np" : "") + (e.past ? " past" : "") + '" role="option" aria-selected="' + (i === sel) + '" data-n="' + i + '" data-k="' + e.t + '"><span class="sric">' + iconOf(e) + '</span><span class="srm"><b>' + hl(e.l, T) + '</b>' + (e.s ? "<small>" + esc(e.s) + "</small>" : "") + '</span><span class="srg">' + esc(hintOf(e)) + "</span>" + (e.t === "Control" ? ctEnd(e, i) : '<span class="srcv">' + mdi("chevron-right") + "</span>") + "</button>";
   const houseOf = e => (CONFIG.house || []).filter(r => r && "#rooms/" + r.id === e.h)[0];
   const roomLine = e => {   // the temperature and the lights that are on, for a room's launcher tile
     const r = houseOf(e); let tp = "", n = 0; if (!r) return ["", ""];
@@ -21277,7 +21383,25 @@ if (auOn()) try {
     if (lst._k !== html) { lst._k = html; lst.innerHTML = html; lst.scrollTop = 0; }   // the same screen is left alone: a spinner keeps turning instead of restarting
     mark();
   }
+  // On the Events page the search is for events only: every calendar, a year back and two years ahead; a tap opens the event
+  function drawEv() {
+    const q = inp.value.trim(), ql = q.toLowerCase(); T = norm(q).split(" ").filter(Boolean); box.classList.remove("srlau"); res = []; fl.innerHTML = ""; let html = "";
+    const note = (b, sm) => '<div class="sre"><b>' + esc(b) + "</b>" + (sm ? "<small>" + esc(sm) + "</small>" : "") + "</div>";
+    if (ql.length < 2) html = note("Search your events", "Every calendar, a year back and two years ahead");
+    else if (!evSq.all) html = '<div class="sre"><i class="spsp"></i><b>Searching…</b></div>';
+    else {
+      const hit = evSq.all.filter(x => [x.v.summary, x.v.description, x.v.location].join(" ").toLowerCase().indexOf(ql) > -1).sort((a, b) => pd(a.v.start) - pd(b.v.start)).slice(0, 100), today = dk(new Date());
+      if (!hit.length) html = note(L("No results"), "No events match \u201c" + q + "\u201d");
+      else { const up = hit.filter(x => dk(pd(x.v.start)) >= today), ordered = up.concat(hit.filter(x => dk(pd(x.v.start)) < today).reverse());   // coming events first, then the past, newest first
+        ordered.forEach(x => { const st = pd(x.v.start), ad = !x.v.start.dateTime, e = mk("Event", x.v.summary || "(no title)", st.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + " · " + (ad ? "All day" : st.toLocaleTimeString([], tmo({ hour: "numeric", minute: "2-digit" })).replace(" ", "").toLowerCase()) + " · " + calName(x.cal), "#events", { ev: x, past: dk(st) < today, col: evColOf(x.cal, x.v) || shiftCol(x.cal, x.v) || CALCOL[x.ci % CALCOL.length] }); html += row(e, res.length); res.push(e); }); }
+    }
+    $$(".srn", box).forEach(x => { x.textContent = res.length ? res.length + (res.length === 1 ? " result" : " results") : ""; });
+    if (sel >= res.length) sel = Math.max(0, res.length - 1);
+    if (lst._k !== html) { lst._k = html; lst.innerHTML = html; lst.scrollTop = 0; }
+    mark();
+  }
   function draw() {
+    if (evMode) { drawEv(); return; }
     if (musMode) { drawMus(); return; }
     const q = inp.value.trim(), g = GR.filter(x => x[0] === flt)[0] || GR[0]; let html = "", cnt = null; T = norm(q).split(" ").filter(Boolean);
     box.classList.toggle("srlau", !q && flt === "all");
@@ -21338,8 +21462,9 @@ if (auOn()) try {
     if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   }
   function show() {
-    make(); musMode = !!(typeof spHere === "function" && spHere() && musOn()); idx = musMode ? [] : build(); MUS.q = ""; MUS.items = []; MUS.n++; inp.value = ""; sel = 0; flt = "all";
-    $(".srhd b", box).textContent = musMode ? "Search music" : L("Search"); inp.placeholder = musMode ? "Songs, artists, albums, playlists" : zh("Search pages, rooms, controls…");
+    make(); musMode = !!(typeof spHere === "function" && spHere() && musOn()); evMode = !musMode && curPg() === "events" && typeof evOpen === "function"; idx = musMode || evMode ? [] : build(); MUS.q = ""; MUS.items = []; MUS.n++; inp.value = ""; sel = 0; flt = "all";
+    $(".srhd b", box).textContent = musMode ? "Search music" : evMode ? "Search events" : L("Search"); inp.placeholder = musMode ? "Songs, artists, albums, playlists" : evMode ? "Search events" : zh("Search pages, rooms, controls…");
+    if (evMode) { evSq.all = null; evSq.busy = false; evSearchLoad().then(() => { if (isOpen() && evMode) drawEv(); }); [1500, 4000].forEach(ms => setTimeout(() => { if (isOpen() && evMode && !evSq.all) drawEv(); }, ms)); }
     if (musMode) { if (typeof spLoad === "function") { spLoad("recent", !SP.rt); } if (typeof spDiscLoad === "function") spDiscLoad(); [900, 2200].forEach(ms => setTimeout(() => { if (isOpen() && musMode && !inp.value.trim()) drawMus(); }, ms)); }
     draw(); clearTimeout(box._t); box.classList.remove("out"); box.hidden = false; btn.classList.add("on"); fit();   // (a search being closed comes straight back)
     // a screen you tap through is the first thing to see: only a device with a keyboard (a mouse pointer) starts in the box; on a phone or tablet the keyboard would cover it until you tap the box
@@ -21571,7 +21696,7 @@ function spSonosPlay(main, uri, pos, fallback, shuf) {
 function spWant(ctl) {
   const w = SP.want; if (!w) return null;
   const st = (states[w.main] || {}).attributes || {};
-  if (Date.now() - w.t > 20000 || (st.media_title && st.media_title === w.title)) { SP.want = null; return null; }
+  if (Date.now() - w.t > 12000 || (st.media_title && st.media_title === w.title)) { SP.want = null; return null; }
   return ctl === w.main || (typeof grpMem === "function" && grpMem(w.main).indexOf(ctl) > -1) ? w : null;
 }
 // Asking where to play: only when it could disturb someone. If any speaker (or group) is playing and there is more than one to choose from, a "Play on" sheet comes first;
@@ -21582,7 +21707,7 @@ function spAskList() {
   return L;
 }
 function spPlay(kind, uri, extra, chosen) {
-  if (!chosen && spAskList()) { SP.ask = { kind: kind, uri: uri, extra: extra }; spDevDraw(); return; }
+  if (!chosen && spAskList()) { const w = SP.want, st = SP.st && SP.st.title; SP.want = null; if (st) { SP.st = null; clearTimeout(SP.tt); const tt = $("#evtoast"); if (tt) tt.classList.remove("on"); } if (typeof queueNp === "function") queueNp(); SP.ask = { kind: kind, uri: uri, extra: extra, want: w, st: st }; spDevDraw(); return; }   // nothing "starts" (no spinner, no toast, no title) until a speaker is chosen   // the player keeps showing what is really playing until a speaker is chosen
   spPlayNow(kind, uri, extra);
 }
 function spAskHtml() {
@@ -21616,7 +21741,8 @@ function spMore(uri, cb) {
     if (!art) { fin(hist); return; }
     spCall("search_all", { criteria: 'artist:"' + art + '"', criteria_type: "track", limit_total: 20 }, r => fin(mix(uris(r && r.tracks && r.tracks.items).slice(0, 10), hist)));
   };
-  spCall("get_track_recommendations", { seed_tracks: id, limit: 20 }, r => { const L = uris(r && (r.tracks || r.items)); if (L.length >= 5) fin(L); else fallback(); }, () => fallback());
+  if (SP.noRec) { fallback(); return; }   // Spotify withdrew recommendations for newer apps (SAM1010E): once refused, it is not asked again this session (each ask also left an error in the Home Assistant log)
+  spCall("get_track_recommendations", { seed_tracks: id, limit: 20 }, r => { const L = uris(r && (r.tracks || r.items)); if (L.length >= 5) fin(L); else fallback(); }, e => { if (/SAM1010E|deprecated/i.test(String(e || ""))) SP.noRec = 1; fallback(); });
 }
 // one start command at a time: a second tap while the first is still being handled by the speaker used to overlap it (the speaker then ended up on the earlier song, or never answered); the last tap waits its turn and only that one is sent
 function spPlayQ(service, data) {
@@ -21632,9 +21758,60 @@ function spPlayCloud(kind, uri, extra, shuf) {
   if (!tg && !spLive()) { SP.pend = { kind: kind, uri: uri, extra: extra }; spDev(true); return; }
   const dv = tg ? { device_id: tg } : {};
   if (kind === "liked") spCall("player_media_play_track_favorites", Object.assign({ shuffle: true }, dv), null, spFail);
-  else if (kind === "track") spMore(uri, L => spPlayQ("player_media_play_tracks", Object.assign({ uris: L.join(",") }, dv)));   // a single song carries on with similar ones, like the Spotify app
+  else if (kind === "track") {   // a single song carries on with similar ones, like the Spotify app
+    const main = spMain(), viaCloud = () => spMore(uri, L => { spPlayQ("player_media_play_tracks", Object.assign({ uris: L.join(",") }, dv)); spVerify(kind, uri); });
+    if (main && SPC().sonos !== false) spSonosTrack(main, uri, viaCloud); else viaCloud();
+    return;
+  }
   else spCall("player_media_play_context", Object.assign({ context_uri: uri }, extra || {}, dv), null, spFail);
   spCall("trigger_scan_interval", {});
+  if (kind !== "liked") spVerify(kind, uri);
+}
+// A song picked on a Sonos (or any speaker Home Assistant can play Spotify on) is started straight from Home Assistant, the way playlists are: the speaker's queue is replaced by the song, then
+// the similar songs are added behind it. Spotify Connect (the SpotifyPlus call) sometimes keeps the old song, or stops answering after a few songs; anything that fails falls back to it.
+// One start at a time: the last tap waits its turn.
+function spRun(fn) {
+  if (SP.rq && SP.rq.busy) { SP.rq.next = fn; return; }
+  const q = SP.rq = { busy: true, next: null }, fin = () => { clearTimeout(q.t); if (!q.busy) return; q.busy = false; const n = q.next; q.next = null; if (n) setTimeout(() => spRun(n), 250); };
+  fin.kick = () => { clearTimeout(q.t); if (q.busy) q.t = setTimeout(fin, 8000); };   // a long chain keeps its turn while it is still making progress
+  q.t = setTimeout(fin, 8000); try { fn(fin); } catch (_) { fin(); }
+}
+function spSonosTrack(main, uri, fallback) {
+  const tok = SP.tk = (SP.tk || 0) + 1;
+  // The turn is held until the song's similar songs have all been added (or a newer tap cancels them): a "replace" for the next song used to arrive while an "add" of the earlier one was still
+  // being handled by the speaker, which left the speaker on the earlier song (the new title shown) and then unable to start the one after.
+  spRun(fin => {
+    if (SP.tk !== tok) { fin(); return; }   // a newer song was tapped while this one waited its turn
+    const sh = ((states[main] || {}).attributes || {}).shuffle === true; if (sh) call("media_player", "shuffle_set", main, { shuffle: false });   // a chosen song must not be shuffled away
+    spMore(uri, L => {
+      if (SP.tk !== tok) { fin(); return; }
+      const first = L[0] || uri, rest = L.slice(1);
+      spVerify("track", uri);
+      send({ type: "call_service", domain: "media_player", service: "play_media", service_data: { media_content_id: first, media_content_type: "music", enqueue: "replace" }, target: { entity_id: main } }, (r, m) => {
+        if (m && m.success === false) { fin(); if (SP.tk === tok) fallback(); return; }
+        spCall("trigger_scan_interval", {});
+        const add = i => {
+          if (fin.kick) fin.kick();
+          if (SP.tk !== tok || i >= rest.length) { fin(); return; }
+          send({ type: "call_service", domain: "media_player", service: "play_media", service_data: { media_content_id: rest[i], media_content_type: "music", enqueue: "add" }, target: { entity_id: main } }, () => add(i + 1));
+        };
+        add(0);
+      });
+    });
+  });
+}
+// Sometimes Spotify accepts the start command but the speaker carries on with the old song (the new title is shown, the old song is heard). A few seconds after a start the speaker is checked: if it is still on exactly
+// what it was playing before, the song is started once more straight on the speaker (the same way playlists are), which it takes up reliably.
+function spVerify(kind, uri) {
+  const m = spMain(); if (!m) return; const n = SP.vn = (SP.vn || 0) + 1, a0 = (states[m] || {}).attributes || {}, t0 = a0.media_title || "", id0 = String(a0.media_content_id || ""), one = kind === "track" && String(uri).indexOf(",") < 0, tid = one ? String(uri).split(":").pop() : "";
+  if (!t0) return;   // nothing was playing before: nothing to mix up
+  setTimeout(() => {
+    if (SP.vn !== n || SP.ask) return; const s = states[m] || {}, a = s.attributes || {};
+    const on = s.state === "playing", off = s.state === "idle" || s.state === "off", cid = String(a.media_content_id || "");
+    if (on ? (a.media_title !== t0 || cid !== id0 || (tid && cid.indexOf(tid) > -1)) : !off) return;   // it switched, or it is paused / buffering: leave it; still on the old song, or stopped: start it again
+    send({ type: "call_service", domain: "media_player", service: "play_media", service_data: { media_content_id: uri, media_content_type: kind === "playlist" ? "playlist" : "music", enqueue: "replace" }, target: { entity_id: m } }, (r, mm) => { if (mm && mm.success === false) spFail(mm.error && mm.error.message || "Failed"); });
+    spCall("trigger_scan_interval", {});
+  }, 6500);
 }
 // ---- drawing ----
 const SP_HEART = '<svg viewBox="0 0 24 24"><path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/></svg>';
@@ -21785,7 +21962,7 @@ function spClick(e) {
   else if (a === "devs") spDev(true);
   else if (a === "dev") spPickDev(u);
   else if (a === "refresh") spDevLoad();
-  else if (a === "askgo") { const q = SP.ask; SP.ask = null; try { localStorage.setItem("dashSpAsk", u); } catch (_) {} GRP.main = u; GRP.hand = null; spDevDraw(); if (q) spPlay(q.kind, q.uri, q.extra, true); }
+  else if (a === "askgo") { const q = SP.ask; SP.ask = null; try { localStorage.setItem("dashSpAsk", u); } catch (_) {} GRP.main = u; GRP.hand = null; spDevDraw(); if (q) { if (q.st) spStarting(q.st); if (q.want) { SP.want = Object.assign({}, q.want, { main: spMain() || q.want.main, t: Date.now() }); if (typeof queueNp === "function") queueNp(); } spPlay(q.kind, q.uri, q.extra, true); } }
   else if (a === "askx") { SP.ask = null; spPendClear(); spDevDraw(); }
   else if (a === "close" || a === "x") { SP.devOpen = false; SP.pend = null; spDevDraw(); }
 }
@@ -21798,13 +21975,37 @@ function spButton() {
 function spRoute() { spButton(); if (spHere() && spOn()) { if (!SP.dev) spDevLoad(); spDraw(); } else document.body.classList.remove("sp-on"); }
 addEventListener("hashchange", () => { SP.devOpen = false; SP.ed = null; SP.view = null; if (typeof queueNp === "function") queueNp(); });
 setInterval(() => { if (document.hidden) return; if (!SP.pre && spOn()) { SP.pre = 1; setTimeout(() => SP_KEYS.forEach(k => spLoad(k)), 2500); } spButton(); if (spHere() && !($("#spot") || {})._init) spRoute(); if (SP.devOpen) spDevDraw(); if (spHere()) { const c = $(".spchip span"); if (c && c.textContent !== spDevName()) spDraw(); } }, 1500);
+// ---- trace (Settings > Setup > Spotify): every command sent to a speaker or SpotifyPlus and every change the main speaker reports, with times, so a wrong-song start can be read back afterwards ----
+var SPT = [], SPT0 = Date.now(), SPTS = "";
+function spTr(t) { SPT.push(((Date.now() - SPT0) / 1000).toFixed(1) + "s  " + t); if (SPT.length > 400) SPT.shift(); }
+(function () {
+  const o = send;
+  send = function (m, cb) {
+    try {
+      if (m && m.type === "call_service" && /^(media_player|sonos|spotifyplus)$/.test(m.domain) && !/^(volume_set|volume_up|volume_down)$/.test(m.service)) {
+        const d = m.service_data || {}, t0 = Date.now(), who = ((m.target && m.target.entity_id) || d.entity_id || "").replace("media_player.", ""), what = d.media_content_id || d.uris || d.context_uri || d.queue_position || "";
+        spTr("-> " + m.domain + "." + m.service + " " + who + " " + (d.enqueue ? "[" + d.enqueue + "] " : "") + String(what).slice(0, 60));
+        const cb2 = (r, mm) => { spTr("<- " + m.service + " " + (mm && mm.success === false ? "FAILED " + ((mm.error && mm.error.message) || "") : "ok") + " " + (Date.now() - t0) + "ms"); if (cb) cb(r, mm); };
+        return o.call(this, m, cb2);
+      }
+    } catch (_) {}
+    return o.apply(this, arguments);
+  };
+})();
+setInterval(() => {
+  try {
+    const m = spMain(); if (!m) return; const a = (states[m] || {}).attributes || {}, k = [(states[m] || {}).state, a.media_title, a.media_content_id, a.shuffle, a.media_position != null ? "" : "-"].join("|");
+    if (k !== SPTS) { SPTS = k; spTr("speaker " + m.replace("media_player.", "") + ": " + ((states[m] || {}).state || "?") + " | " + (a.media_title || "-") + " | " + String(a.media_content_id || "-").slice(0, 50) + " | shuffle " + a.shuffle); }
+  } catch (_) {}
+}, 500);
 // Setup check (Settings > Setup): says why the Spotify button still opens the app
 function spStatus() {
   const e = SPE(), st = e && states[e], t = !e ? 'Not set up. Add <b>spotify: { entity: "media_player.spotifyplus_…" }</b> on its own line at the top level of config.js (not inside another block), then bump the <b>?v=</b> number on the config.js script tag or hard-refresh.'
     : !st ? "config.js names <b>" + esc(e) + "</b>, but Home Assistant has no such entity. Check the entity id (Developer tools → States) and that the SpotifyPlus integration is installed."
     : st.state === "unavailable" ? "<b>" + esc(e) + "</b> is unavailable. Check that SpotifyPlus is signed in to Spotify."
     : "Ready: <b>" + esc(e) + "</b> (" + esc(st.state) + "). Media > Speakers > Spotify opens it inside the dashboard.";
-  return '<details class="sck-u"' + (spOn() ? "" : " open") + '><summary class="lbl">Spotify</summary><div class="sck-l">' + t + '</div></details>';
+  return '<details class="sck-u"' + (spOn() ? "" : " open") + '><summary class="lbl">Spotify</summary><div class="sck-l">' + t + '</div></details>' +
+    '<details class="sck-u" id="sptr"><summary class="lbl">Spotify trace</summary><div class="sck-l"><button class="chip" id="sptrcp">COPY</button><pre id="sptrt" style="white-space:pre-wrap;font-size:11px;max-height:320px;overflow:auto;user-select:text"></pre></div></details>';
 }
 
 // The song rows show what the speaker is doing: the song playing now is highlighted, the one just tapped shows a spinner until the speaker reports it.
@@ -21826,6 +22027,10 @@ function spMark() {
   });
 }
 setInterval(spMark, 600);
+
+// Spotify trace: fill when opened, COPY puts it on the clipboard
+document.addEventListener("toggle", e => { const d = e.target; if (d && d.id === "sptr" && d.open) { const p = $("#sptrt"); if (p) p.textContent = SPT.join("\n") || "(nothing yet)"; } }, true);
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("#sptrcp"); if (!b) return; const txt = SPT.join("\n"), p = $("#sptrt"); if (p) p.textContent = txt || "(nothing yet)"; try { navigator.clipboard.writeText(txt); b.textContent = "COPIED"; setTimeout(() => { b.textContent = "COPY"; }, 1500); } catch (_) {} });
 // ---------- Spotify, phase 2: pinned favourites, add to queue, new / edit playlist, Discover (artists you may like, explore by genre) ----------
 // config.js:  spotify: { entity: "media_player.spotifyplus_you", lastfm: "YOUR_LASTFM_API_KEY" }
 // The Discover rows show only when lastfm is set. Last.fm gives similar-artist names; each name is looked up on Spotify (the same search the Search tab uses) so a tap plays it.
@@ -22615,7 +22820,7 @@ if (window.fully && typeof fully.bind === "function") {   // Fully Kiosk's own s
 //   hold   = seconds the screensaver stays away after the page is sent somewhere without a touch (Home Assistant's fully_kiosk.load_url, a notification link, a camera detection): default 300. The page that arrives is never covered at once, and a page change always ends the screensaver.
 //   where  = "kiosk" (default): only the Fully Kiosk tablet runs it, a phone or desktop browser never does; "always" lets any device run it.
 //   Tap a chip (the alarm, Garage open, N doors open) or the weather and a small card opens over the dark screen (alarm: arm / disarm with the keypad; weather: the next hours; garage: close it; doors: which are open) without entering the dashboard. It closes itself after 15 s (30 s on the keypad) or on a tap outside it, and takes the look of the dashboard (Kinetic, Liquid Glass, Material). quick: false turns the cards off.
-//   Cards stack: tap another chip and it opens too (the newest in front, older ones folded to a row, three at most); tap an open chip, its X or outside to close. Also: Next calendar event (screensaver reads config calendars), Heat pump (follows the Climate page, + and - change the target), Washing done (the Insights laundry logic), Roster not updating (Sync now), and warning / pollen / bins chips open a card.
+//   One card at a time: tap another chip and it replaces the open one; tap an open chip, its X or outside to close. Also: Next calendar event (screensaver reads config calendars), Heat pump (follows the Climate page, + and - change the target), Washing done (the Insights laundry logic), Roster not updating (Sync now), and warning / pollen / bins chips open a card.
 //   The same screen also has a Timer chip (config notifTimers: ["timer.kitchen"] while one runs: time left, pause / resume / cancel), a Now playing chip (title; previous, play / pause, next, volume) and, from 21:00 to 05:00, a Goodnight chip: one card that turns off the lights that are on, closes the garage, arms the alarm in night mode (keypad if it wants a code) and can run more:
 //     goodnight: { from: 21, until: 5, keep: ["light.hall_night"], off: ["switch.tv"], script: "script.goodnight", arm: "arm_night" }  (arm: false = leave the alarm alone; goodnight: false = no Goodnight chip)
 //   A moon button in the tablet's top bar starts the screen at once (button: false hides it).
@@ -22725,7 +22930,7 @@ const ssvHold = () => { const c = ssvCfg() || {}; SSV.hold = Date.now() + (c.hol
 if (window.__deep) ssvHold();   // opened on a page of its own (load_url, a notification tap)
 // ---------- quick cards: tap a chip or the weather and a small card opens over the screensaver ----------
 const ssvQOk = () => { const c = ssvCfg(); return !!c && c.quick !== false; };
-// Cards stack: tap a chip and its card opens; tap another and that one opens too (the newest in front and open, older ones folded to a one-line row, three at most). Tap an open chip again, a card's X, or outside to close.
+// One card at a time: tap a chip and its card opens; tap another and it replaces the open one. Tap an open chip again, a card's X, or outside to close.
 function ssvQTimer(q) { if (!q) return; clearTimeout(q.t); q.t = setTimeout(() => ssvQClose(q), q.step === "kp" ? 30000 : 15000); }
 const ssvQKey = c => (c.dataset.q || "") + (c.dataset.qi != null ? ":" + c.dataset.qi : "");
 function ssvQLayout() {
@@ -22748,7 +22953,7 @@ function ssvQ(k, now, arg) {
   const key = k + (arg != null ? ":" + arg : ""), ex = SSV.qs.find(q => q.key === key); if (ex) { ssvQClose(ex); return; }   // an open chip again: close its card
   const q = { k: k, key: key, arg: arg, step: "", v: "", m: "", s0: k === "alarm" ? (states[CONFIG.alarm] || {}).state : "", t: 0, box: document.createElement("div") };
   q.box.className = "ssq"; q.box._q = q; if (!ssvQBody(q)) return;
-  SSV.qs.push(q); while (SSV.qs.length > 3) ssvQClose(SSV.qs[0], true);
+  SSV.qs.slice().forEach(x => ssvQClose(x, true)); SSV.qs.push(q);   // one card at a time: opening another replaces the open one
   wrap.appendChild(q.box); ssvQDraw(q); if (!SSV.qs.includes(q)) return; ssvQLayout(); void q.box.offsetWidth; q.box.classList.add("on"); ssvQTimer(q);
 }
 const ssvQSince = e => { const t = e && Date.parse(e.last_changed || ""); return t ? wxHM(new Date(t)) : ""; };
