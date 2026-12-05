@@ -37,7 +37,7 @@ window.DASH_CONFIG = {
   },
   gst: 0.15,                         // Energy total includes 15% GST
   billing: { electricity: { day: 14 }, gas: { day: 10 } },   // the BILL tab follows the bill cycle, not the calendar month
-  seasonal: true,                    // seasonal themes switch on by themselves in their dates (Theme page > Seasonal themes)
+  seasonal: false,                   // off in the demo (the demo page has its own season buttons) (Theme page > Seasonal themes)
   hapticMs: 35,
   haptics: true,
   mobileLive: true,

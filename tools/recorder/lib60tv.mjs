@@ -8,7 +8,7 @@ export async function open(name, { zh = false, hash = '', dark = false, w = W, h
   DYT = Math.max(w, h) > 1000 ? 0 : H - 960;
   const b = await chromium.launch({ args: ['--enable-begin-frame-control', '--run-all-compositor-stages-before-draw', '--disable-new-content-rendering-timeout', '--disable-threaded-animation', '--disable-threaded-scrolling', '--disable-checker-imaging', '--disable-gpu-vsync'] });
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: true, deviceScaleFactor: dsf });
-  await ctx.addInitScript(() => { try { localStorage.dashArt = 'off'; localStorage.dashPal = JSON.stringify({ mode: 'dark', dark: {bg:'#0b0d10',glow:'#27310c',ink:'#e8ecf0',accent:'#C8FF2E',heat:'#FF3B3B',cool:'#4FC3FF',lit:'#FFD23F',nav1:'#C8FF2E',nav2:'#9ecf17'}, light: {bg:'#f3f3ee',glow:'#ecf7d4',ink:'#0b0d10',accent:'#4E7400',heat:'#C4161C',cool:'#0b57d0',lit:'#D99A00',nav1:'#e1f7b6',nav2:'#caed82'} }); } catch (e) {} window.__cmForce = true; });
+  await ctx.addInitScript(() => { try { localStorage.dashArt = 'off'; localStorage.dashSeason = 'off'; localStorage.ezDemoLook = '2'; localStorage.dashPal = JSON.stringify({ mode: 'dark', dark: {bg:'#0f1933',glow:'#2a1b4e',ink:'#eceaf7',accent:'#8a3fd0',heat:'#FF5A5A',cool:'#27b6ee',lit:'#FFD23F',nav1:'#8a3fd0',nav2:'#6a2fb0'}, light: {bg:'#f4f3fb',glow:'#e6ddf8',ink:'#17204a',accent:'#8a3fd0',heat:'#C4161C',cool:'#0b57d0',lit:'#D99A00',nav1:'#e6d8fa',nav2:'#d2bdf3'} }); } catch (e) {} window.__cmForce = true; });
   const p = await ctx.newPage();
   const t0 = Date.now();
   await p.goto(`http://localhost:8765/app/dash.html${zh ? '?lang=zh' : ''}${hash}`);

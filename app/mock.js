@@ -1,3 +1,5 @@
+// the demo starts in the website's colours (purple on navy), seasonal themes off; applied once per visitor, their own choices are kept after that
+try { if (localStorage.getItem("ezDemoLook") !== "2") { localStorage.setItem("dashPal", JSON.stringify({ mode: "dark", dark: {bg:'#0f1933',glow:'#2a1b4e',ink:'#eceaf7',accent:'#8a3fd0',heat:'#FF5A5A',cool:'#27b6ee',lit:'#FFD23F',nav1:'#8a3fd0',nav2:'#6a2fb0'}, light: {bg:'#f4f3fb',glow:'#e6ddf8',ink:'#17204a',accent:'#8a3fd0',heat:'#C4161C',cool:'#0b57d0',lit:'#D99A00',nav1:'#e6d8fa',nav2:'#d2bdf3'} })); localStorage.removeItem("dashSeason"); localStorage.setItem("ezDemoLook", "2"); } } catch (e) {}
 // the demo has no real camera stream, so "Connecting to camera..." would never go away: the pretend cameras show their picture at once (the spinner is a real-camera message only)
 (function () { var st = document.createElement("style"); st.textContent = ".cam .cld{display:none!important}"; (document.head || document.documentElement).appendChild(st); })();
 // a warning written the way MetService's sensor words it (invented places): "<title>, <text>, <hrs> from <start> - <end> <day>"
