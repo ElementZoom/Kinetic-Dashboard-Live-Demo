@@ -293,7 +293,7 @@ html:not(#x) .cam.pb:is(.fs,.vf):not(.ls) .cx{width:44px!important;height:44px!i
 .dti .pbx{padding:0 4px 4px}.dti strong{display:block;font-weight:500;font-size:14px}.dti span{display:block;color:var(--mut);font-size:12px;margin:2px 0 6px}.dti .pbx div{display:flex;gap:4px;flex-wrap:wrap}.dtmore{display:block;margin:14px auto 0}
 #dtm{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#dtm.on{display:flex}.dtc{width:min(900px,100%,calc((100vh - 92px) * 1.7778));width:min(900px,100%,calc((100dvh - 92px) * 1.7778));border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--bg2),var(--bg));border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.6)}.dth{display:flex;align-items:center;gap:10px;padding:12px 14px}.dth b{flex:1;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dtv{position:relative;background:#000;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}.dtv video{width:100%;height:100%;object-fit:contain}.dte{position:absolute;color:var(--mut);font:13px var(--mono);pointer-events:none;text-align:center;max-width:80%}
-.pbv:not(.has) video{display:none}.pbv:not(.has) .pbe{top:50%;color:var(--mut)}.pbv:not(.has)::after{content:"Pick a recording";color:var(--mut);font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pbv:not(.has) video{display:none}.pbv:not(.has) .pbe{top:50%;color:var(--mut)}.pbv:not(.has)::after{content:var(--zt-pick,"Pick a recording");color:var(--mut);font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .pbv{display:flex;align-items:center;justify-content:center;background:#000;position:relative;min-height:0}
 .cam .pbv video{position:static!important;opacity:1!important;width:100%;height:auto;max-height:100%;aspect-ratio:auto;object-fit:contain}
 .pbe{position:absolute;left:50%;top:calc(50% + 34px);transform:translate(-50%,-50%);color:var(--mut);font:13px var(--mono);pointer-events:none;text-align:center;max-width:80%}
@@ -844,20 +844,20 @@ html:not(#x) .tl.sir.on .tn svg{fill:#ff4d5e}html:not(#x) .tl.sir.on .ts2{color:
 .cpanel .tl.dr .tn{display:block;position:static;font:500 15px var(--sans,inherit);letter-spacing:0;text-transform:none;color:var(--ink)}
 .cpanel .tl.dr .tn svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;fill:#a3d9ad}
 .cpanel .tl.dr .ts2{display:block;font:600 12px var(--mono);letter-spacing:.08em;color:#a3d9ad;margin:5px 0 0}
-.cpanel .tl.dr .ts2::after{content:"  \00b7  TAP TO OPEN"}
+.cpanel .tl.dr .ts2::after{content:var(--zt-tapo,"  \00b7  TAP TO OPEN")}
 .cpanel .tl.dr.on{background:linear-gradient(135deg,#e5523f,#b92a22);border-color:#ff8a7a;box-shadow:0 4px 20px rgba(229,82,63,.45)}
 .cpanel .tl.dr.on .tn,.cpanel .tl.dr.on .tn svg,.cpanel .tl.dr.on .ts2{color:#fff;fill:#fff}
-.cpanel .tl.dr.on .ts2::after{content:"  \00b7  TAP TO CLOSE"}
+.cpanel .tl.dr.on .ts2::after{content:var(--zt-tapc,"  \00b7  TAP TO CLOSE")}
 .cpanel .tl.dr[data-arm] .ts2::after,.cpanel .tl.dr.on[data-arm] .ts2::after{content:none}   /* while it asks for the second tap the line reads TAP AGAIN TO OPEN · 3, nothing after it */
 /* room page garage door: same wide tile as in the camera panels */
 html:not(#x) #rv .tl.dr{grid-column:1/-1;display:block;padding:14px 16px 14px 64px;position:relative;border-radius:16px;white-space:nowrap;background:rgba(var(--w),.06);border:1px solid var(--line);box-shadow:none;min-height:0}
 html:not(#x) #rv .tl.dr .tn{display:block;position:static;font:500 15px var(--sans,inherit);letter-spacing:0;text-transform:none;color:var(--ink)}
 html:not(#x) #rv .tl.dr .tn svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;fill:var(--mut)}
 html:not(#x) #rv .tl.dr .ts2{display:block;font:600 12px var(--mono);letter-spacing:.08em;color:var(--mut);margin:5px 0 0}
-html:not(#x) #rv .tl.dr .ts2::after{content:"  \00b7  TAP TO OPEN"}
+html:not(#x) #rv .tl.dr .ts2::after{content:var(--zt-tapo,"  \00b7  TAP TO OPEN")}
 html:not(#x) #rv .tl.dr.on{background:linear-gradient(135deg,#e5523f,#b92a22);border-color:#ff8a7a;box-shadow:0 4px 20px rgba(229,82,63,.45)}
 html:not(#x) #rv .tl.dr.on .tn,html:not(#x) #rv .tl.dr.on .tn svg,html:not(#x) #rv .tl.dr.on .ts2{color:#fff;fill:#fff}
-html:not(#x) #rv .tl.dr.on .ts2::after{content:"  \00b7  TAP TO CLOSE"}
+html:not(#x) #rv .tl.dr.on .ts2::after{content:var(--zt-tapc,"  \00b7  TAP TO CLOSE")}
 html:not(#x) #rv .tl.dr[data-arm] .ts2::after,html:not(#x) #rv .tl.dr.on[data-arm] .ts2::after{content:none}
 html[data-mode=light]:not(#x) #rv .tl.dr .tn svg,html[data-mode=light]:not(#x) #rv .tl.dr .ts2{color:var(--mut);fill:var(--mut)}
 html[data-mode=light]:not(#x) #rv .tl.dr.on{background:linear-gradient(135deg,#e5523f,#b92a22);border-color:#ff8a7a;box-shadow:0 4px 20px rgba(229,82,63,.45)}
@@ -1584,7 +1584,7 @@ body.np-on:not(.sp-on):not(.np-home):not(.np-media) .main{padding-bottom:unset}
 .artchip span,.szchip span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.artchip b,.szchip b{font-weight:500;font-size:14px}.artchip small,.szchip small{font-size:12px;opacity:.7}
 .artchip button,.szchip button{flex:none;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:13px;font-weight:500;padding:8px 4px;cursor:pointer;white-space:nowrap}
 html:not(#x) .pre2.paused{border-style:dashed;box-shadow:none;opacity:.8;position:relative}
-html:not(#x) .pre2.paused::after{content:"paused";position:absolute;right:10px;bottom:10px;font-size:11px;opacity:.7}
+html:not(#x) .pre2.paused::after{content:var(--zt-paus,"paused");position:absolute;right:10px;bottom:10px;font-size:11px;opacity:.7}
 /* phone, Theme + Scenes: closed = the same card as the floating Now Playing bar; open = the same bottom sheet as the Now Playing player */
 .schx{display:none}
 @keyframes shUp{from{transform:translateY(102%)}to{transform:none}}@keyframes shDn{from{transform:none}to{transform:translateY(102%)}}
@@ -2378,7 +2378,7 @@ header.hmerge #wpls .wpl{line-height:1.2}
 .wxl .wxopen{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--k);font:700 11px var(--mono);letter-spacing:.1em}
 .wxl .wxopen svg{width:18px;height:18px;fill:currentColor}
 .tk-wxcard .wxl .wxft{display:none}
-.wxl .wxopen::after{content:"OPEN FULL SCREEN"}
+.wxl .wxopen::after{content:var(--zt-ofsu,"OPEN FULL SCREEN")}
 /* page transition: one motion per look. Kinetic rises (the original); Liquid Glass fades up softly and quickly; Material slides a short way in the direction you moved (an Android shared axis) and fades.
    The same motion drives tab switches inside a page and the Energy range switch. --pgs is the speed (it scales every duration and delay), --cd-t / --tx-t the starting position, --ez the easing. */
 html{--pgs:.75}   /* Kinetic: 1.2 made every switch take about 0.9 s before the page stopped moving; .75 keeps the rise and the stagger but settles in about 0.55 s */
@@ -3100,6 +3100,8 @@ html:not(#x) #dtm .dtv{flex:1;aspect-ratio:auto;min-height:0;height:100%}
 #cmtsh .rds-map img.cmf{transition:opacity .2s}#cmtsh .rds-map img.rds-ld{opacity:.55}
 .vcam-tb{display:block;cursor:zoom-in}
 .slv-odd .slv-h svg{fill:var(--nzamb)}
+/* Sea level and Roads with nothing wrong stay off the page (2026-12-05). A Roads tab opened on purpose (a link or search) still shows its card. */
+#hazards .hzg:not([data-tab=roads]) .hzside>.pn.hzq{display:none!important}
 /* 2.5.16 event places: address suggestions under the event Location field, a MAP button, and a pin on Today's events (45-event-places.js) */
 .plc-w{display:flex;align-items:center;gap:8px}.plc-w input{flex:1}
 .plc-map{flex:none;display:inline-flex;align-items:center;gap:5px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--w),.06);color:var(--ink);font:600 11px var(--mono);letter-spacing:.06em;cursor:pointer}
@@ -4836,7 +4838,7 @@ html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .rcn{grid-area:nm;align-self
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .temp{grid-area:tp;align-self:end;justify-self:end;font-size:30px;font-weight:300;line-height:1}
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .md{grid-area:md;align-self:start;padding-top:3px;justify-self:end;margin:0;font-size:12px;letter-spacing:0;color:var(--mut)}
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts{grid-area:ts;align-self:start;padding-top:3px;min-height:0;gap:5px 6px;align-items:center}
-html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts:empty::before{content:"All quiet";font:13px var(--sans);letter-spacing:0;text-transform:none;color:var(--mut)}
+html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts:empty::before{content:var(--zt-quiet,"All quiet");font:13px var(--sans);letter-spacing:0;text-transform:none;color:var(--mut)}
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts{flex-wrap:nowrap;overflow:hidden}
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts .cb2.cB{display:none}
 html:not(#x) :is(#rl.rooms2,.hm #hrooms.rooms) a.rc .ts .cb2.cA{display:inline-flex;align-items:center;gap:4px;flex:none;height:26px;font-size:12px;padding:0 9px 0 7px}
@@ -5368,7 +5370,7 @@ html[data-style=glass]:not(#x) .wxl:not(.sm) .wxcap{display:block;position:relat
 html[data-style=glass]:not(#x) .wxcap b{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:2px solid #6c6c70;box-sizing:border-box}
 html[data-style=glass]:not(#x) .wxb,html[data-style=glass]:not(#x) .wxk{display:none}
 html[data-style=glass]:not(#x) .wxl .wxft{background:none;border-top:.5px solid var(--line);margin:12px -18px -12px;padding:11px 18px}
-html[data-style=glass]:not(#x) .wxl .wxopen{margin-left:0;color:#0a84ff;font:500 15px var(--sans);letter-spacing:0}html[data-style=glass]:not(#x) .wxl .wxopen svg{display:none}html[data-style=glass]:not(#x) .wxl .wxopen::after{content:"Open full screen  \203A"}
+html[data-style=glass]:not(#x) .wxl .wxopen{margin-left:0;color:#0a84ff;font:500 15px var(--sans);letter-spacing:0}html[data-style=glass]:not(#x) .wxl .wxopen svg{display:none}html[data-style=glass]:not(#x) .wxl .wxopen::after{content:var(--zt-ofsa,"Open full screen  \203A")}
 html[data-style=glass]:not(#x) .wxl.sm{border-radius:20px;padding:10px 14px}
 /* ===== Liquid Glass: sheets (iOS) ===== */
 html[data-style=glass]:not(#x) #cmtsh .cmb.tk{--tkw:#fff;background:#f2f2f7!important;background-image:none!important;border:0;border-radius:30px;color:var(--ink)}
@@ -5399,7 +5401,7 @@ html[data-style=material]:not(#x) .wxico{display:grid;place-items:center;flex:no
 html[data-style=material]:not(#x) .wxv em{font-size:22px;font-weight:500}
 html[data-style=material]:not(#x) .wxb span{border-radius:6px 6px 2px 2px}html[data-style=material]:not(#x) .wxb span.on{background:var(--wc)}
 html[data-style=material]:not(#x) .wxl .wxft{background:none;border-top:0;margin:4px -16px -10px;padding:0 16px 6px}
-html[data-style=material]:not(#x) .wxl .wxopen{color:var(--mint);font:500 14px var(--sans);letter-spacing:0}html[data-style=material]:not(#x) .wxl .wxopen svg{display:none}html[data-style=material]:not(#x) .wxl .wxopen::after{content:"Open full screen"}
+html[data-style=material]:not(#x) .wxl .wxopen{color:var(--mint);font:500 14px var(--sans);letter-spacing:0}html[data-style=material]:not(#x) .wxl .wxopen svg{display:none}html[data-style=material]:not(#x) .wxl .wxopen::after{content:var(--zt-ofs,"Open full screen")}
 html[data-style=material]:not(#x) .wxl.sm{border-radius:20px;padding:10px 14px}html[data-style=material]:not(#x) .wxl.sm .wxico{width:32px;height:32px}
 /* ===== Material: sheets (app bar, tabs, outlined cards) ===== */
 html[data-style=material]:not(#x) #cmtsh .cmb.tk{background:var(--m-high);border:0;border-radius:28px}
@@ -5486,8 +5488,8 @@ html:not(#x):not(#y):not(#z):not(#w):not(#v) #cpp .cpl .tl .lsm .st::first-lette
 html:not(#x):not(#y):not(#z):not(#w):not(#v) #cpp .cpl .tl .lsm::after{content:none}
 html:not(#x):not(#y):not(#z):not(#w):not(#v) #cpp .cpl .tl .lse{flex:0 0 100%;order:7;box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:12px 0 0;padding:12px;min-height:44px;border:0;border-radius:14px;background:rgba(var(--w),.07);color:var(--ink);font:600 12px var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #cpp .cpl .tl .lse[hidden]{display:none}
-#cpp .cpl .tl .lse::before{content:"Edit triggers & schedule"}
-#cpp .cpl .tl .lse.open::before{content:"Done"}
+#cpp .cpl .tl .lse::before{content:var(--zt-edtr,"Edit triggers & schedule")}
+#cpp .cpl .tl .lse.open::before{content:var(--zt-done,"Done")}
 #cpp .cpl .tl .lse:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 html[data-style=glass]:not(#x):not(#y):not(#z):not(#w):not(#v) #cpp .cpl .tl .lse{border-radius:99px;background:rgba(var(--w),.08);color:#0a84ff;font:600 15px var(--sans,inherit);letter-spacing:0;text-transform:none}
 html[data-style=material]:not(#x):not(#y):not(#z):not(#w):not(#v) #cpp .cpl .tl .lse{border-radius:20px;background:transparent;border:1px solid rgba(var(--w),.25);color:var(--mint);font:500 14px var(--sans,inherit);letter-spacing:0;text-transform:none}
@@ -6570,9 +6572,9 @@ html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr>.ts2{white-space:normal;overflow:visible}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr>.tn svg{width:40px;height:40px;padding:8px}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr>.dch{grid-column:3;grid-row:1/span 2;align-self:center;display:block;padding:7px 14px;border-radius:999px;font:500 12px var(--sans,inherit);white-space:nowrap}
-html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr>.dch::before{content:"Open"}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr>.dch::before{content:var(--zt-open,"Open")}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr.on>.dch{}
-html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr.on>.dch::before{content:"Close"}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl:not(.sir):not(.ldt):not([data-e^='cover.']).dr.on>.dch::before{content:var(--zt-close,"Close")}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tl[data-arm]>.dch{visibility:hidden}
 /* tablet and desktop: one wrapping row, the door twice as wide */
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .cam.hasc .cpanel .tg3{display:flex;flex-wrap:wrap;gap:10px;grid-auto-flow:row;overflow:visible;touch-action:auto}
@@ -6675,9 +6677,9 @@ html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.tn svg{grid-col
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.tn .nm{grid-column:2;grid-row:1;align-self:end;font:500 15px var(--sans,inherit);color:var(--ink);overflow-wrap:anywhere}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.ts2{grid-column:2;grid-row:2;align-self:start;margin:0;min-width:0;white-space:normal;color:var(--mut)}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.dch{grid-column:3;grid-row:1/span 2;align-self:center;display:block;padding:7px 14px;border-radius:999px;font:500 12px var(--sans,inherit);white-space:nowrap;border:1px solid var(--line);color:var(--ink)}
-html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.dch::before{content:"Open"}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.dch::before{content:var(--zt-open,"Open")}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr.on>.dch{}
-html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr.on>.dch::before{content:"Close"!important}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr.on>.dch::before{content:var(--zt-close,"Close")!important}
 html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr[data-arm]>.dch{visibility:hidden}
 @media(max-width:760px){ html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr>.ts2::after{content:none} }
 html:not([data-style=glass]):not([data-style=material]):not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) #rv .tl.dr.on{background:rgba(242,184,181,.14)!important;border-color:rgba(242,184,181,.6)!important;box-shadow:none!important;color:var(--ink)!important}
@@ -7848,6 +7850,8 @@ html.navq:not(#x) :is(.cam.lzp,.cam.cwait,.cam.nt,#ttl .tbc,#sectog,#alp,.snowf,
 }
 /* Liquid Glass: a page's tab row is only the frosted capsule. Its wrapper painted a strip of wallpaper beside it (seen on Vehicle). */
 html[data-style=glass]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .page > .secw.hsw{background:transparent!important}
+/* Chinese for the labels that style rules write themselves (the Language dictionary only sees page text) */
+html[lang="zh-CN"]{--zt-ofsu:"全屏打开";--zt-ofsa:"全屏打开  \203A";--zt-ofs:"全屏打开";--zt-tapo:"  \00b7  点击打开";--zt-tapc:"  \00b7  点击关闭";--zt-pick:"请选择一段录像";--zt-edtr:"编辑触发条件和时间表";--zt-done:"完成";--zt-quiet:"一切安静";--zt-paus:"已暂停";--zt-open:"打开";--zt-close:"关闭";}
 /* Material tiles in the shape Google Home uses (Material 3): a fully rounded tile, the icon on the left, the name over a small state line, sentence case ("Off", "75%"), no outlined box around a group. A dimmable light shows its level as a darker block filling the tile from the left (not a bar along the bottom). Only this style: Kinetic and Liquid Glass keep their own tiles. */
 html[data-style=material]:not(#x):not(#y):not(#z):not(#w):not(#v) .tl:not(.wt):not(.sir):not(.cl):not(.dr){border-radius:28px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:1px;align-items:center;padding:12px 18px 12px 16px;min-height:64px;box-sizing:border-box}
 html[data-style=material]:not(#x):not(#y):not(#z):not(#w):not(#v) .tl:not(.wt):not(.sir):not(.cl):not(.dr)>.tn{display:contents}
@@ -7986,7 +7990,7 @@ html[data-style=material] #vpk .vpg button.on{background:var(--mint);border-colo
 <div id="vw"></div>
 <div id="kp"></div><div id="sp"></div>
 <script src="config.js?v=2.9.0"></script>
-<script src="brand-logo.js?v=1"></script><script src="mock.js?v=2.9.0"></script><script>if(/[?&]lang=zh\b/.test(location.search))document.write('<script src="zh-dict.js?v=2.8.0"><\/script><script src="zh.js?v=1"><\/script>')</script>
+<script src="brand-logo.js?v=1"></script><script src="mock.js?v=2.9.0"></script><script>if(/[?&]lang=zh\b/.test(location.search))document.write('<script src="zh-dict.js?v=2.9.0"><\/script><script src="zh.js?v=2"><\/script>')</script>
 <script>
 // Reload keeps your place (first half; the second half is js/modules/71-restore-page.js).
 // The Home Assistant app (and now and then a browser or the tablet) reloads the page by itself. The page you were on lives in the address (#security, #rooms/kitchen ...),
@@ -8023,7 +8027,7 @@ window.brandLogo = function () { var L = window.DASH_LOGO, B = (window.DASH_CONF
 window.brandMark = function (s) { var g = window.brandLogo(); if (!g) return ""; return g.svg.replace(/\bid="([\w-]+)"/g, 'id="$1' + s + '"').replace(/url\(#([\w-]+)\)/g, 'url(#$1' + s + ')'); };
 window.DASH_VER = "3.0.0";   // the one place to change the version
 window.DASH_NEW = {"3.0.0":{"n":["Each speaker now has a Sound button under its volume: tap it to change Bass and Treble.","**Add songs to your playlists.** Tap the + on any song, or the Add to playlist button on Now Playing, then pick a playlist or start a new one with that song in it.","**Liquid Glass follows Apple's design more closely.** Tabs and option rows are glass capsules with a highlight that slides and stretches to the one you pick, sheets float with rounder corners, and the whole look is lighter and smoother on phones.","**Material follows Google's Material 3.** Sentence-case labels, outlined fields, Material switches and tonal tabs everywhere, including the pop-ups and Settings.","**Each look has its own page motion.** Kinetic rises card by card, Liquid Glass fades the page in softly, Material slides a short way in the direction you moved. Pop-ups that change size now do it smoothly.","**A new time picker and date picker.** Setting a time or a date now opens the dashboard's own picker in whichever look you use, big and easy to tap on a tablet or phone.","**A tidier top bar on tablets.** Everything is the same size with room between, and a small music player sits there on every page except Media.","**Split view no longer repeats the garage door button** on the driveway camera.","**Fixes for the fan, charger and curtain tiles** in Liquid Glass.","**Smoother Liquid Glass on phones.** Pop-ups open and pages scroll more smoothly, and the phone should stay cooler.","**Irrigation has Rain and Soil moisture tabs** at the top, like the Weather page.","**Smoother cameras and Weather.** No black blink when you pick a recording, and the Weather page opens as smoothly the first time as it does after.","**Escape closes more pop-ups** on a computer.","**A Spotify page.** Browse your playlists and albums, pick a song, choose which speakers play it, and control it from a small player that floats at the bottom of the screen.","**136 room scenes with real photos.** Every scene has its own picture and the colours it uses.","**Cameras say \"Connecting to camera\" on the camera page too.** No more guessing while the soft picture turns clear.","**Fixes.** The arrows on the Scenes tabs sit on the tabs, and the Scenes and Irrigation pop-ups look like cards again in Liquid Glass.","**A new Media page.** Each speaker card now looks right in every style, with the time under the progress bar and volume sliders that fill as you drag.","**Now Playing floats.** On a phone it is a card that rises from the bottom of the screen.","**Smoother cameras.** No flash when a camera opens big, a clear \"Connecting to camera\" message, and a RETRY button if it can't connect.","**Raining, Wet or Dry.** The greeting can tell if it is really raining right now.","**Colour-coded weather alerts.** UV is yellow, rain is blue, wind is teal.","**Every style polished.** Kinetic, Liquid Glass and Material each got their own finishing touches across the app."],"f":0},"2.8.1":{"n":["**Smoother pages.** Every page now rises into place card by card, and switching tabs does the same.","**Zigbee alert.** If the Zigbee network goes down you get a chip on Home and an alert.","**Liquid Glass:** a soft frosted header when you scroll, and see-through cards."],"f":0},"2.8.0":{"n":["**One look for \"on\".** Switches, fans, the towel rail and charging tiles now glow like the lights, each in its own colour, with the time left shown as a line along the bottom. Open curtains glow too.","**Garage first.** When the garage door is open its camera moves to the top of the Security page, tapping a camera in the pop-up opens it full screen, and the pop-up links to the Security page.","**Weather cards open full screen.** Tap a weather card in Notifications (look for \"Open full screen\") for the big view.","**Settings feels like the rest.** Moving between Settings tabs now uses the same page transition as every other page.","**Smarter search.** Tap the magnifier to get quick buttons for every page, your rooms and cameras, and anything that needs attention. Start typing and results are grouped, with filters to narrow them. On a phone the box sits at the bottom, easy to reach.","**Bigger siren button.** Hold it for 2 seconds: a large count shows above your thumb, and the stop button is big too.","**Lights that are on** glow warmer the brighter they are, with a thin level line along the bottom of a dimmable light.","**Notification list:** no more jump when you pick a filter."],"f":0},"2.7.1":{"n":["**What's new button.** It now has its own card in Settings, on tablets and computers too."],"f":0},"2.7.0":{"n":["**What's new.** After an update, a sheet like this one shows what changed. You can open it again from Settings."],"f":0},"2.6.1":{"n":["**Garage camera pop-up.** The live picture now shows in the pop-up even when Notifications is open behind it.","**Easier to read in dark mode.** The number on the count badges (such as the one on Settings) is now black.","**Steadier Hazards page.** It no longer slowly uses more memory the longer the dashboard stays open."],"f":0},"2.6.0":{"n":["**Search.** Tap the magnifier at the top (or press Ctrl+K on a computer) to find any page, room, card, device or camera. It takes you there and flashes the card."],"f":0}};   // WHATSNEW.md as { version: { n: [lines], f: 1 if a patch release should show the sheet } }
-window.DASH_BUILD = "4d3aaa";   // filled in by build.mjs: tells two copies of the same version apart
+window.DASH_BUILD = "ab386b";   // filled in by build.mjs: tells two copies of the same version apart
 (function () { try {
   window.__deep = !!location.hash && !/^#(home)?$/.test(location.hash) && !/[?&]code=/.test(location.search);   // opened on a page of its own (a notification tap such as #view/driveway): 05-first-load-gate.js does not hold the logo for a minimum time
   var B = (window.DASH_CONFIG || {}).brand, el = document.getElementById("bootld"), r = document.documentElement, lp = "on";
@@ -8427,6 +8431,26 @@ Object.assign(window.__ZHD.D, {"at your place": "你家里", "nearby": "附近",
 window.__ZHD.P.unshift.apply(window.__ZHD.P, [["^starts in (.+)$", "$1 后开始"], ["^ends in (.+)$", "$1 后结束"], ["^close before (.+)$", "请在 $1 前关闭"], ["^(\\d+) windows open$", "$1 扇窗户开着"], ["^(.+) open$", "$1 开着"], ["^done in (.+)$", "$1 后完成"], ["^(\\d+) problems?$", "$1 个问题"], ["^(rain|wind), next (\\d+) hours( · warning shaded)?$", "未来 $2 小时$1预报$3"], ["^metservice · (\\d+) hrs( from (.+))?$", "MetService · $1 小时$2"]]);
 
 Object.assign(window.__ZHD.D, {"summary": "摘要", "summarising…": "正在总结…", "full text": "全文", "stay indoors and avoid driving through flooded roads.": "请留在室内，避免驶过积水的道路。"});
+
+// weather warning pop-up, vehicle, search, camera tiles and Insights labels that were still English
+Object.assign(window.__ZHD.D, {
+  "close": "关闭", "watch": "观看", "tap to talk": "按住说话", "sound off": "声音关", "hold 2 sec · siren": "长按 2 秒 · 警笛", "control": "控制", "history": "历史", "curtains & climate": "窗帘和气候", "skip": "跳过",
+  "ch 06 · weather warning": "频道 06 · 天气警告", "heavy rain watch": "大雨预警", "severe thunderstorm warning": "强雷暴警告", "only weather warning": "仅显示天气警告",
+  "chance": "概率", "rain forecast": "降雨预报", "wind forecast": "风力预报", "weather now": "当前天气", "moderate rain soon": "即将有中雨", "rain on the way, likely enough to skip watering": "即将下雨，雨量可能足以免去浇水",
+  "needs attention": "需要关注", "jump to": "快速前往", "pages": "页面", "cameras": "摄像头", "door": "门", "esc close": "Esc 关闭", "↑↓ move": "↑↓ 移动", "↵ go": "↵ 前往", "search pages, rooms, controls…": "搜索页面、房间、控制…", "switches work here. shift+enter flips the selected one.": "开关可在此直接使用。Shift+Enter 切换所选项。",
+  "go to page": "前往页面", "go to room": "前往房间", "open camera": "打开摄像头", "all quiet": "一切安静", "all closed": "全部已关闭",
+  "distance per day": "每日行驶距离", "fuel price": "油价", "next 30 days": "未来 30 天", "per litre now": "当前每升", "km driven": "行驶公里", "km today": "今日公里", "litres est.": "预计升数", "fuel cost est.": "预计油费", "l/100km avg": "平均 L/100km", "windows and boot": "车窗和后备箱",
+  "lowest first. swap the ones at 10% or below soon. a battery is listed once it has read low for 24 h.": "按电量从低到高排列。10% 及以下的请尽快更换。电量持续偏低 24 小时后才会列出。"
+});
+window.__ZHD.P.unshift.apply(window.__ZHD.P, [
+  ["^(rain|wind), next (\\d+) hours( · warning shaded)?$", "未来 $2 小时{1}预报$3"],
+  ["^(\\d{1,2}(?::\\d\\d)?)\\s?am$", "上午$1"], ["^(\\d{1,2}(?::\\d\\d)?)\\s?pm$", "下午$1"],
+  ["^(sun|mon|tue|wed|thu|fri|sat) (\\d{1,2}(?::\\d\\d)?\\s?[ap]m)$", "{1} {2}"], ["^(sat|sun|mon|tue|wed|thu|fri)(?:urday|day|nday|sday|nesday|rsday)? (\\d\\d/\\d\\d/\\d{4})$", "$2 {1}"],
+  ["^(today|yesterday) · (\\d{1,2}(?::\\d\\d)?\\s?[ap]m)$", "{1} · {2}"], ["^(\\d{1,2}:\\d\\d[ap]m) · (\\d+)s$", "{1} · $2 秒"], ["^(\\d{1,2}:\\d\\d[ap]m) (?:至|→) (\\d{1,2}:\\d\\d[ap]m)( sun| mon| tue| wed| thu| fri| sat)?$", "{1} → {2}$3"],
+  ["^peak$", "峰值"], ["^around (.+)\\. now$", "，时间约 {1}。现在"], ["^about ([\\d.]+) km/h$", "约 $1 公里/小时"], ["^about ([\\d.]+) mm/h$", "约 $1 毫米/小时"], ["^([\\d.]+) km/h$", "$1 公里/小时"], ["^([\\d.]+) mm/h$", "$1 毫米/小时"], ["^([\\d.]+) mm$", "$1 毫米"], ["^(\\d+) hrs? (\\d+) min$", "$1 小时 $2 分钟"], ["^in (\\d+) h$", "$1 小时后"], ["^changed (\\d+) min ago$", "$1 分钟前变化"], ["^(\\d+) km away · (.+)$", "距离 $1 公里 · {2}"],
+  ["^(\\d+) needs? you$", "$1 项待处理"], ["^(\\d+) results?$", "$1 个结果"], ["^(\\d+) on$", "$1 个已开"], ["^(\\d+) lights? \\+(\\d+)$", "$1 盏灯 +$2"], ["^(\\d+) batteries low · (\\d+) more$", "$1 个电池电量低 · 另 $2 项"], ["^(\\d+) door · garage open · (\\d+) more$", "$1 扇门 · 车库门开着 · 另 $2 项"], ["^(\\d+) lights?, (\\d+) curtains?$", "$1 盏灯，$2 个窗帘"], ["^(\\d+) lights?, garage, (\\d+) curtains?$", "$1 盏灯，车库，$2 个窗帘"], ["^detections (\\d+)$", "检测 $1"],
+  ["^· (\\d+) of (\\d+) (?:open|开着)$", "· $2 个中 $1 个开着"], ["^· ([\\d.]+)° · (\\d+)% rh$", "· $1° · 湿度 $2%"], ["^tap again · (\\d+)$", "再次点击 · $1"], ["^\\+([\\d.]+) km eco bonus$", "环保驾驶奖励 +$1 公里"], ["^~(\\d+) km · ~(\\d+) l at (\\$[\\d.]+)/l$", "约 $1 公里 · 约 $2 升，$3/升"], ["^if the price keeps rising \\(a guess, eased by half\\): about (\\$[\\d.]+)/l, ~(\\$\\d+)$", "若油价继续上涨（估算，按一半计）：约 $1/升，约 $2"], ["^↑ ([\\d.]+)c in (\\d+) days$", "↑ $2 天上涨 $1 分"], ["^cheap power (.+) · bill ~(\\$\\d+) · cheap hours saved ~(\\$[\\d.]+)$", "低价电 {1} · 电费约 $2 · 低价时段节省约 $3"], ["^midnight - 7am, 9pm - midnight$", "午夜至上午7时，下午9时至午夜"]
+]);
 // ---------- Language (Theme page): English or Simplified Chinese ----------
 // Chinese translates the dashboard's labels, headings, buttons and units as they appear (the dictionary in 56-zh-dict.js / 56-zh-more.js),
 // and dates and times use Chinese formats. Names from Home Assistant and config.js stay as they are. Sentences that aren't in the dictionary stay English.
@@ -13343,6 +13367,7 @@ function drawHaz() {
   pg.innerHTML = '<div class="hsw hztw"><div class="chips tabs hztabs">' + [["map", "MAP"], ["quake", "EARTHQUAKES"], ["volc", "VOLCANOES"]].concat(typeof RDC === "function" && RDC() ? [["roads", "ROADS"]] : []).map(t => '<button class="chip' + (HZ.tab === t[0] ? " on" : "") + '" data-hz="tab" data-v="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div><div class="hzg" data-tab="' + HZ.tab + '"><div class="pn hzm' + (HZ.sel ? " dop" : "") + '"><div class="hzh"><div><span class="lbl">' + mdi("pulse") + ' GeoNet · live</span><b class="hzs">' + esc(sum) + '</b></div><div class="chips tabs hzseg">' + chip("nz", "NZ") + chip("ni", "NORTH ISLAND") + (d.home ? chip("home", fk + " KM") : "") + '</div></div>' +
     '<div class="hzmap"><i id="hzslot"></i><div class="hzzb"><button class="mpfb" data-mpf="hz" aria-label="Full screen">' + mdi(MPF.key === "hz" ? "close" : "fullscreen") + '</button><button data-hz="in" aria-label="Zoom in">' + mdi("plus") + '</button><button data-hz="out" aria-label="Zoom out">' + mdi("minus") + '</button><button class="hzlb" data-hz="pg" data-v="1" aria-label="Lists">' + mdi("format-list-bulleted") + '</button></div><div class="hzd' + (HZ.sel ? " on" : "") + '" id="hzd">' + hzDetail(d) + '</div></div>' + leg + '</div>' +
     '<div class="hzside"><div class="pn hzpq"><div class="hzlh"><span class="lbl">' + mdi("pulse") + ' Earthquakes</span><small>' + (hzMin() ? "M" + hzMin() + "+ · " : "") + 'within ' + hzRad() + ' km</small></div>' + ql + '</div>' + (typeof slvHtml === "function" ? slvHtml() + rdHtml() : "") + '<div class="pn hzpv"><div class="hzlh"><span class="lbl">' + mdi("volcano") + ' Volcanoes</span><small>' + (act.length ? act.length + " above level 0" : "all at level 0") + '</small></div>' + vl + '</div></div></div><div class="dots hzdots"><i data-hz="pg" data-v="0" class="on"></i><i data-hz="pg" data-v="1"></i></div>';
+  if (typeof rdTabSync === "function") rdTabSync();
   hzFit(); setTimeout(hzFit, 500); 
   // one map element for the life of the page: it is made and bound once and put back in its place on every draw. Making a new one each time left every old copy (and its listeners) in memory
   if (!HZ.svg) { HZ.svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); HZ.svg.id = "hzsvg"; HZ.svg.setAttribute("preserveAspectRatio", "xMidYMid meet"); hzBind(HZ.svg); }
@@ -13361,7 +13386,7 @@ function hzFit() {   // phone: the map page and the lists page each fill the spa
       top = tw && tw.offsetHeight ? oy(tw) + tw.offsetHeight + 8 : hd ? hd.getBoundingClientRect().bottom + 12 : g.getBoundingClientRect().top, h = Math.max(360, bot - top - 54);
   g.style.setProperty("--hzH", h + "px");
 }
-function hzTab(t) { const ord = ["map", "quake", "volc", "roads"], was = HZ.tab; HZ.tab = t; if (was !== t && was && $("#hazards .hzg")) txGo($("#hazards .hzg"), ord.indexOf(t) > ord.indexOf(was) ? 1 : -1, true); const g = $("#hazards .hzg"); if (g) g.dataset.tab = t; $$("#hazards .hztabs .chip").forEach(c => c.classList.toggle("on", c.dataset.v === t)); hzFit(); }
+function hzTab(t) { const ord = ["map", "quake", "volc", "roads"], was = HZ.tab; HZ.tab = t; if (was !== t && was && $("#hazards .hzg")) txGo($("#hazards .hzg"), ord.indexOf(t) > ord.indexOf(was) ? 1 : -1, true); const g = $("#hazards .hzg"); if (g) g.dataset.tab = t; $$("#hazards .hztabs .chip").forEach(c => c.classList.toggle("on", c.dataset.v === t)); if (typeof rdTabSync === "function") rdTabSync(); hzFit(); }
 function hzPage(i) { hzTab(i ? "quake" : "map"); }
 function hzSel(id, fly) {
   HZ.sel = HZ.sel === id && !fly ? "" : id; const d = HZ.d || hzData();
@@ -19851,7 +19876,8 @@ function slvHtml() {
     : slvOdd().length ? ["odd", "help-circle-outline", "Unusual reading at " + slvOdd().map(g => g.name).join(", ") + " only · the other gauges are calm"] : ["ok", "check-circle-outline", "Sea is calm at nearby gauges"];
   const rows = G.map(g => { const ok = slvLive(g), l = ok ? slvGl(g) : -1;
     return '<div class="slv-r' + (ok ? "" : " slv-old") + '"><span><b>' + esc(g.name) + '</b><small>' + (g.km != null ? Math.round(g.km) + " km from home" : esc(g.id)) + (ok ? "" : g.last ? " · last " + nzfHHMM(g.last) : " · no data") + '</small></span>' + (ok ? slvSpark(g, c) : '<svg class="slv-sp" viewBox="0 0 240 40"></svg>') + '<em class="l' + l + '">' + (ok ? (g.amp < 0.1 ? g.amp.toFixed(2) : g.amp.toFixed(1)) + " m" : "--") + '</em></div>'; }).join("");
-  return '<div class="pn hzps slv-' + head[0] + '"><div class="hzlh"><span class="lbl">' + mdi("waves") + ' Sea level · gauges</span><small>tide removed · last 6 hours</small></div>' +
+  // all calm: the card stays off the page. No data or one odd gauge still shows, so silence never means "unknown"
+  return '<div class="pn hzps slv-' + head[0] + (head[0] === "ok" ? " hzq" : "") + '"><div class="hzlh"><span class="lbl">' + mdi("waves") + ' Sea level · gauges</span><small>tide removed · last 6 hours</small></div>' +
     '<p class="slv-h">' + mdi(head[1]) + esc(head[2]) + '</p>' + rows +
     (lv ? '<p class="slv-n">One gauge is one spot in one harbour, and the first wave is often not the biggest. Official alerts come first: long or strong, get gone.</p>' : head[0] === "odd" ? '<p class="slv-n">One gauge on its own is usually the sensor or harbour traffic, not a tsunami. It counts once a second gauge or Civil Defence agrees.</p>' : "") +
     '<div class="slv-f"><span>' + (live.length ? "Biggest swing in the last hour · newest reading " + nzfHHMM(Math.max.apply(null, live.map(g => g.last))) + " (" + hzAgo(Math.max.apply(null, live.map(g => g.last))) + ")" : "") + '</span><span>© GNS Science · GeoNet</span></div></div>';
@@ -19980,6 +20006,9 @@ function rdTrips() {
     return { name: t.name, line: line, via: t.via, own: !!t.own, exact: !!line || !!t.own || !t.via, bad: ev.filter(e => !e.plan && !e.stale), old: ev.filter(e => !e.plan && e.stale), plan: ev.filter(e => e.plan), near: nb.filter(e => !e.stale).map(e => Object.assign({ km: rdDist(e.pts, via) }, e)) };
   });
 }
+// a trip worth showing: an unplanned problem, or a planned closure that is on now
+const rdTrouble = t => t.bad.length > 0 || t.plan.some(e => e.on && /closed/i.test(e.imp));
+const rdQuiet = () => { const T = rdTrips(); return !!T && !T.some(rdTrouble); };
 const rdBad = () => { const T = rdTrips(); return !!T && T.some(t => t.bad.length); };
 const rdCamUrl = id => "https://trafficnz.info/camera/" + encodeURIComponent(id) + ".jpg?t=" + Math.floor(Date.now() / 6e4);
 function rdCamH() {
@@ -19994,11 +20023,11 @@ function rdHtml() {
   NZF.rdTrip = T || [];
   const evRow = (e, red, guess, ti) => { NZF.rdEv[e.id] = e; return '<button type="button" class="rds-e' + (red ? " rds-red" : "") + '" data-rde="' + esc(e.id) + '" data-rdt="' + ti + '"><b>' + esc([e.hw, e.type || e.imp].filter(Boolean).join(" · ")) + (e.imp && e.imp !== "Caution" && e.type ? " · " + esc(e.imp) : "") + '</b><small>' + esc(e.area) + (e.plan && e.st && !e.on ? " · from " + esc(hzWhen(e.st)) : e.en && e.plan ? " · until " + esc(hzWhen(e.en)) : "") + (guess ? " · may not be on your route" : "") + (e.stale ? " · NZTA expected it to end " + esc(hzWhen(e.en || e.exp)) : "") + '</small>' + (e.txt && !e.plan ? '<p>' + esc(e.txt.length > 220 ? e.txt.slice(0, 217) + "…" : e.txt) + '</p>' : "") + (e.alt ? '<p>Detour: ' + esc(e.alt) + '</p>' : "") + mdi("map-marker") + '</button>'; };
   const nearRow = (e, ti) => { NZF.rdEv[e.id] = e; return '<button type="button" class="rds-n" data-rde="' + esc(e.id) + '" data-rdt="' + ti + '"><span><small>Nearby, not on your route</small><b>' + esc([e.hw, e.type || e.imp].filter(Boolean).join(" · ")) + (e.imp && e.imp !== "Caution" && e.type ? " · " + esc(e.imp) : "") + '</b><small>' + (e.km < 1 ? Math.round(e.km * 1000) + " m" : e.km.toFixed(1) + " km") + ' from your route</small></span>' + mdi("map-marker") + '</button>'; };
-  const trips = !T ? '<p class="hzempty rds-off">' + mdi("help-circle-outline") + 'No data from NZTA (' + esc(rdSens().join(", ")) + ')</p>' : T.map((t, ti) => '<div class="rds-t' + (t.bad.length ? " rds-bad" : "") + '"><div class="rds-th">' + mdi(t.bad.length ? "alert" : "check-circle-outline") + '<b>' + esc(t.name) + '</b><small>' + (t.bad.length ? t.bad.length + " problem" + (t.bad.length > 1 ? "s" : "") : "No problems") + (t.plan.length ? " · " + t.plan.length + " planned" : "") + '</small></div>' +
+  const quiet = rdQuiet(), trips = !T ? '<p class="hzempty rds-off">' + mdi("help-circle-outline") + 'No data from NZTA (' + esc(rdSens().join(", ")) + ')</p>' : T.map((t, ti) => !quiet && !rdTrouble(t) ? "" : '<div class="rds-t' + (t.bad.length ? " rds-bad" : "") + '"><div class="rds-th">' + mdi(t.bad.length ? "alert" : "check-circle-outline") + '<b>' + esc(t.name) + '</b><small>' + (t.bad.length ? t.bad.length + " problem" + (t.bad.length > 1 ? "s" : "") : "No problems") + (t.plan.length ? " · " + t.plan.length + " planned" : "") + '</small></div>' +
     t.bad.map(e => evRow(e, /closed/i.test(e.imp), !t.exact, ti)).join("") + t.near.map(e => nearRow(e, ti)).join("") + (t.plan.length ? '<details class="rds-pl"><summary>' + mdi("traffic-cone") + t.plan.length + ' planned work' + (t.plan.length > 1 ? "s" : "") + '</summary>' + t.plan.map(e => evRow(e, false, !t.exact, ti)).join("") + '</details>' : "") +
     (t.old.length ? '<details class="rds-pl"><summary>' + mdi("help-circle-outline") + t.old.length + ' possibly out of date</summary>' + t.old.map(e => evRow(e, false, !t.exact, ti)).join("") + '</details>' : "") + '</div>').join("");
   const camH = rdCamH();
-  return '<div class="pn hzpr"><div class="hzlh"><span class="lbl">' + mdi("road-variant") + ' Roads · NZTA</span><small>state highways on your routes</small></div>' + trips + camH + '</div>';
+  return '<div class="pn hzpr' + (quiet ? " hzq" : "") + '"><div class="hzlh"><span class="lbl">' + mdi("road-variant") + ' Roads · NZTA</span><small>state highways on your routes</small></div>' + trips + camH + '</div>';
 }
 // the map sheet for one event: a pin at its middle point (the embedded map cannot draw the closed stretch), the details and the detour, Open in Google Maps
 // the map sheet for one event. With the Maps Static API allowed for the key: a drawn map with the closed stretch in red and the trip's real route
@@ -20054,6 +20083,8 @@ document.addEventListener("click", e => {
 
 // ===== the Hazards page panels, the header chips and the timers =====
 // the side column: earthquakes (28-hazards.js), then sea level, roads and volcanoes
+// no road trouble: no Roads tab (unless you are on it)
+function rdTabSync() { const t = $('#hazards .hztabs [data-v="roads"]'); if (t && RDC()) t.style.display = rdQuiet() && HZ.tab !== "roads" ? "none" : ""; }
 function nzfPanels() {
   [[".hzps", slvHtml], [".hzpr", rdHtml]].forEach(x => {
     const el = $("#hazards " + x[0]); if (!el) return; const h = x[1](); if (el.dataset.h === String(h.length) && el._h === h) return;
@@ -20061,6 +20092,7 @@ function nzfPanels() {
     if (open) { const nd = n.querySelector("details"); if (nd) nd.open = true; }
     n._h = h; n.dataset.h = String(h.length); el.replaceWith(n);
   });
+  rdTabSync();
 }
 const nzfRel = id => id === CDC().sensor || rdSens().indexOf(id) > -1 || (RDC() && (CONFIG.commute || []).some(x => x.sensor === id)) || id === "zone.home" || id === "sun.sun";
 // refresh the pictures in place when their 10 minute (volcano) or 1 minute (road camera) slot changes, without redrawing the page

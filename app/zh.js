@@ -5,6 +5,9 @@
 (function () {
   var Z = window.__ZHD || { D: {}, P: [] }, D = Z.D, P = Z.P.map(function (p) { return [new RegExp(p[0], "i"), p[1]]; });
   var miss = window.__MISS = window.__MISS || {};
+  // the dashboard builds its own dictionary after this file runs; fill in what the demo's list lacks from it (the demo's own entries win)
+  var merged = false;
+  function merge() { var z = window.__ZHD; if (merged || !z || z === Z) return; merged = true; Object.keys(z.D).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(D, k)) D[k] = z.D[k]; }); var seen = {}; P.forEach(function (p) { seen[p[0].source] = 1; }); var first = [], last = []; z.P.forEach(function (p, i) { var r = new RegExp(p[0], "i"); if (!seen[r.source]) last.push([r, p[1]]); else if (/\{1\}/.test(p[1]) && /rain\|wind/.test(p[0])) first.push([r, p[1]]); }); P = first.concat(P, last); }
   function norm(t) { return t.trim().replace(/\s+/g, " ").toLowerCase(); }
   function tr(t) { var r = tr0(t); return r === null ? t : r; }
   function tr0(t) {
@@ -29,7 +32,7 @@
     for (var c = r.firstChild; c; c = c.nextSibling) walk(c);
   }
   var busy = false;
-  function run() { if (busy) return; busy = true; try { walk(document.body || document.documentElement); } catch (e) {} busy = false; }
+  function run() { if (busy) return; busy = true; try { merge(); walk(document.body || document.documentElement); } catch (e) {} busy = false; }
   document.documentElement.lang = "zh-CN";
   var pend = false;
   new MutationObserver(function () { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; run(); }); }).observe(document, { subtree: true, childList: true, characterData: true });
